@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Adnan portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of an AI engineer who evaluates LLMs and AI agents. Visitors watch a live terminal replay of an agent run being judged, filter and open case studies, try a rubric playground that scores sample AI answers, browse a bento grid of freelance services, and draft a message. Dark, bold, animated site with lime accents, scrolling tool marquee and pop-in cards, like a modern AI startup landing page.">
+<meta name="description" content="Mohammad Adnan: AI Engineer and AI Team Lead specialising in LLM evaluation, AI-agent benchmarking, AI training-data quality and Python automation. Gurgaon, India; open to relocation and remote work.">
+<meta property="og:title" content="Mohammad Adnan · AI Engineer, LLM & agent evaluation">
+<meta property="og:description" content="Case studies, services and research in LLM evaluation, AI-agent benchmarking and AI data quality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  bold, modern, alive: an AI-lab landing page for one engineer, energetic but every claim verified
+   IDEA   an eval run you can watch: the hero replays an agent run being judged, and the whole site behaves like a live evaluation console
+   PICTURE terminal replay of agent run → Opus 5.5 judge → reward, floating over a moving light field
+   COLOUR near-black ground in both themes, electric lime lead, periwinkle support, coral for fails, cyan sparks
+   TYPE   Unbounded 800 display + Manrope text + JetBrains Mono for the console
+   LAYOUT laptop: headline left, console right, marquee band, then bento sections; phone: headline, console, everything stacks */
+:root{color-scheme:dark;--bg:#08080d;--s1:#101018;--s2:#171722;--line:#25253a;--ink:#f5f5fa;--mute:#a7a7bf;--lime:#d4ff3a;--peri:#7f95ff;--coral:#ff6b4a;--cyan:#3fe0cf;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lime);text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.2vw,60px);font-weight:800}
+h2{font-size:clamp(30px,4.4vw,56px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+p{margin:0 0 12px;max-width:66ch}
+.mute{color:var(--mute)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px);position:relative}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--lime);margin-bottom:14px}
+.kicker::before{content:"";width:22px;height:2px;background:var(--lime)}
+.lede{color:var(--mute);font-size:18px;margin-top:16px}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--lime),var(--cyan),var(--peri));z-index:20}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+.logo{font:800 17px Unbounded,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo b{width:34px;height:34px;border-radius:10px;background:var(--lime);color:#08080d;display:grid;place-items:center;font-size:14px}
+nav a.l{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;position:relative}
+nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--lime);transform:scaleX(0);transition:transform .3s var(--ease)}
+nav a.l:hover,nav a.l.on{color:var(--ink)}
+nav a.l:hover::after,nav a.l.on::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--s1);cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s;will-change:transform}
+.btn:hover{border-color:var(--ink)}
+.btn.go{background:var(--lime);color:#08080d;border-color:var(--lime)}
+.btn.go:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--lime) 22%,transparent)}
+.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
+.btn .ar{transition:transform .25s var(--ease)}
+.btn:hover .ar{transform:translateX(4px)}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:clamp(40px,7vw,100px) max(5vw,16px) clamp(40px,6vw,80px)}
+.field{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.5;animation:drift 18s ease-in-out infinite alternate}
+.b1{background:radial-gradient(circle,color-mix(in srgb,var(--lime) 30%,transparent),transparent 60%);top:-30vmax;left:-15vmax}
+.b2{background:radial-gradient(circle,color-mix(in srgb,var(--peri) 38%,transparent),transparent 60%);top:-10vmax;right:-25vmax;animation-duration:22s}
+.b3{background:radial-gradient(circle,color-mix(in srgb,var(--cyan) 22%,transparent),transparent 60%);bottom:-40vmax;left:20vw;animation-duration:26s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.35;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+.spot{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--lime) 14%,transparent),transparent 65%);transform:translate(-50%,-50%);left:var(--mx,70%);top:var(--my,30%);transition:left .2s linear,top .2s linear}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px 56px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border:1px solid var(--line);border-radius:999px;background:color-mix(in srgb,var(--s1) 80%,transparent);font-weight:700;font-size:14px;margin-bottom:22px}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 var(--lime);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.rot{display:grid;color:var(--lime);perspective:600px}
+.rot span{grid-area:1/1;opacity:0;transform:translateY(60%) rotateX(-60deg);transition:opacity .45s var(--ease),transform .45s var(--ease);white-space:nowrap}
+.rot span.on{opacity:1;transform:none}
+.rot span.out{opacity:0;transform:translateY(-60%) rotateX(60deg)}
+.hero .sub{font-size:19px;color:var(--mute);margin:22px 0 28px;max-width:56ch}
+.hero .sub b{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.term{position:relative;background:linear-gradient(180deg,#12121c,#0b0b12);border:1px solid var(--line);border-radius:20px;box-shadow:0 30px 80px -30px #000,0 0 0 1px #ffffff08 inset;overflow:hidden;transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .6s var(--ease)}
+.term:hover{transform:none}
+.tbar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:600 13px "JetBrains Mono",monospace;color:var(--mute)}
+.tbar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840;margin-right:8px}
+.tbody{font:14px/1.75 "JetBrains Mono",ui-monospace,monospace;padding:16px 18px 18px;min-height:372px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tbody .c{color:var(--lime)}.tbody .d{color:var(--mute)}.tbody .p{color:var(--cyan)}.tbody .r{color:var(--peri)}.tbody .w{color:#fff;font-weight:600}
+.caret{display:inline-block;width:8px;height:17px;background:var(--lime);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tnote{font-size:13px;color:var(--mute);padding:10px 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.tnote button{background:none;border:0;color:var(--lime);font-weight:700;cursor:pointer;min-height:32px;padding:0}
+.float{position:absolute;z-index:3;padding:8px 14px;border-radius:999px;background:var(--s2);border:1px solid var(--line);font-weight:700;font-size:13px;white-space:nowrap;animation:bob 5s ease-in-out infinite;box-shadow:0 10px 30px -10px #000}
+.f1{top:-16px;right:24px;color:var(--lime)}.f2{bottom:58px;left:-22px;color:var(--cyan);animation-delay:-2s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.tw{position:relative}
+/* marquee */
+.marq{border-block:1px solid var(--line);background:var(--s1);overflow:hidden;padding:18px 0}
+.mtrack{display:flex;gap:44px;width:max-content;animation:mq 40s linear infinite}
+.marq:hover .mtrack{animation-play-state:paused}
+.mtrack span{font:700 clamp(18px,2.2vw,26px) Unbounded,sans-serif;color:var(--mute);white-space:nowrap;display:flex;align-items:center;gap:44px}
+.mtrack span::after{content:"";width:10px;height:10px;background:var(--lime);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:-1px}
+.stat{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:26px 24px;position:relative;overflow:hidden}
+.stat b{display:block;font:800 clamp(40px,5vw,64px) Unbounded,sans-serif;letter-spacing:-.04em;line-height:1;white-space:nowrap;background:linear-gradient(120deg,var(--ink),var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{display:block;color:var(--mute);margin-top:12px}
+/* section head */
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px 40px;margin-bottom:36px}
+.sh>div{max-width:720px}
+/* case studies */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--mute);font-weight:700;cursor:pointer;transition:all .25s var(--ease)}
+.chips button:hover{color:var(--ink);border-color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--lime);color:#08080d;border-color:var(--lime)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.case{position:relative;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .3s,opacity .35s,box-shadow .35s;transform-style:preserve-3d}
+.case:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 24px 60px -30px var(--c)}
+.case.hide{display:none}
+.art{height:120px;position:relative;overflow:hidden;background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--c) 55%,transparent),transparent 60%),var(--s2)}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .bd{position:absolute;left:18px;top:16px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#08080dcc;color:var(--c)}
+.cbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cbody .k{font-size:13px;color:var(--mute);font-weight:600}
+.cbody .res{color:var(--ink);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--s2);color:#cfd0e6;border:1px solid var(--line)}
+.open{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--c);font-size:14px}
+/* dialog */
+dialog{width:min(860px,calc(100% - 24px));max-height:calc(100% - 32px);border:1px solid var(--line);border-radius:26px;background:var(--s1);color:var(--ink);padding:0;overflow:auto}
+dialog::backdrop{background:#04040acc;backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.dhead{padding:28px clamp(20px,4vw,40px) 0;display:flex;flex-direction:column;gap:12px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--s2);cursor:pointer;font-size:20px;flex:none}
+.dbody{padding:22px clamp(20px,4vw,40px) 30px;display:flex;flex-direction:column;gap:18px}
+.prob{font-size:18px;border-left:3px solid var(--c);padding-left:16px;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start;background:var(--s2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;opacity:0;transform:translateX(-14px);animation:sin .5s var(--ease) forwards}
+@keyframes sin{to{opacity:1;transform:none}}
+.steps li>i{width:40px;height:40px;border-radius:12px;background:var(--c);color:#08080d;display:grid;place-items:center;font:800 15px Unbounded,sans-serif;font-style:normal}
+.steps b{display:block}
+.steps span{color:var(--mute)}
+.resbox{border-radius:18px;padding:18px 20px;background:linear-gradient(120deg,color-mix(in srgb,var(--lime) 18%,var(--s2)),var(--s2));border:1px solid color-mix(in srgb,var(--lime) 45%,transparent)}
+.resbox b{display:block;color:var(--lime);font-size:13px;font-weight:800;margin-bottom:4px}
+.dfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+.dfoot .links{display:flex;flex-wrap:wrap;gap:16px;font-weight:800}
+.dfoot .nv{display:flex;gap:8px}
+/* playground */
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:24px}
+.src{font-size:15px;color:var(--mute);background:var(--bg);border:1px dashed var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--bg);border-radius:999px;padding:5px;border:1px solid var(--line)}
+.seg button{min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--mute);font-weight:800;cursor:pointer;transition:all .25s var(--ease)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ans{white-space:pre-line;background:var(--bg);border-radius:14px;padding:16px;margin-top:12px;min-height:160px;border:1px solid var(--line)}
+.gauge{display:flex;align-items:center;gap:18px;margin:6px 0 8px}
+.gauge svg{width:110px;height:110px;flex:none}
+.gauge b{font:800 44px Unbounded,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.verdict{font-weight:800}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);animation:sin .45s var(--ease) forwards}
+.crit em{font-style:normal;grid-column:1/-1;color:var(--mute);font-size:15px}
+.tag{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;align-self:start}
+.ok{background:color-mix(in srgb,var(--lime) 18%,transparent);color:var(--lime)}
+.minor{background:color-mix(in srgb,#ffd84d 18%,transparent);color:#ffd84d}
+.major,.critical{background:color-mix(in srgb,var(--coral) 20%,transparent);color:var(--coral)}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.svc{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:10px;overflow:hidden;transition:transform .35s var(--ease),border-color .3s}
+.svc::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--c) 20%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+.svc:hover::before{opacity:1}
+.svc:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.svc>*{position:relative}
+.svc.big{grid-column:span 2}
+.svc .ico{width:48px;height:48px;border-radius:14px;background:var(--c);display:grid;place-items:center}
+.svc .ico svg{width:24px;height:24px}
+.svc p{color:var(--mute);margin:0}
+.svc .get{font-size:14px;font-weight:700;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.svc .btn{align-self:flex-start;margin-top:6px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;position:relative}
+.flow div{background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
+.flow b{display:flex;align-items:center;gap:12px;font:700 18px Unbounded,sans-serif;margin-bottom:6px}
+.flow b i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--lime);color:#08080d;display:grid;place-items:center;font-size:14px}
+.flow span{color:var(--mute)}
+/* experience */
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px}
+.tl{list-style:none;margin:8px 0 0;padding:0 0 0 30px;position:relative}
+.tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl .fill{position:absolute;left:8px;top:8px;width:2px;height:calc(100% - 16px);background:linear-gradient(var(--lime),var(--cyan));transform-origin:top;transform:scaleY(var(--tp,0))}
+.tl li{position:relative;padding-bottom:28px}
+.tl li::before{content:"";position:absolute;left:-29px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--lime)}
+.tl .when{font:600 13px "JetBrains Mono",monospace;color:var(--lime);white-space:nowrap}
+.tl b{display:block;font:700 19px Unbounded,sans-serif;letter-spacing:-.01em;margin:4px 0}
+.tl p{color:var(--mute);margin:0}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.kit div{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:18px}
+.kit b{display:block;font-weight:800;margin-bottom:4px}
+.kit p{color:var(--mute);margin:0;font-size:15px}
+.edu{margin-top:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--peri) 22%,var(--s1)),var(--s1));border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+/* research */
+.pubs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pub{background:var(--s1);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .35s var(--ease)}
+.pub .v{font:600 13px "JetBrains Mono",monospace;color:var(--peri)}
+.pub h3{font-size:18px}
+.pub p{color:var(--mute);margin:0;font-size:15px}
+.pub a{margin-top:auto;font-weight:800}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.certs span{padding:10px 16px;border-radius:14px;background:var(--s1);border:1px solid var(--line);font-weight:600;font-size:15px;transition:transform .25s var(--ease),border-color .25s}
+.certs span:hover{transform:translateY(-3px);border-color:var(--lime)}
+.certs span small{color:var(--mute);font-weight:500;margin-left:6px}
+.certs span.top{border-color:color-mix(in srgb,var(--lime) 55%,transparent)}
+/* contact */
+.cta-band{background:radial-gradient(80% 120% at 100% 0%,color-mix(in srgb,var(--lime) 16%,transparent),transparent 60%),radial-gradient(80% 120% at 0% 100%,color-mix(in srgb,var(--peri) 20%,transparent),transparent 60%),var(--s1);border-top:1px solid var(--line)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:start}
+.links2{list-style:none;margin:28px 0 0;padding:0}
+.links2 li{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-weight:700}
+.links2 a{overflow-wrap:anywhere}
+form label{display:block;font-weight:800;font-size:14px;margin:14px 0 6px}
+form select,form textarea{width:100%;font:16px Manrope,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .2s}
+form select:focus,form textarea:focus{border-color:var(--lime);outline:none}
+form textarea{min-height:180px;resize:vertical}
+.frow{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.okmsg{color:var(--lime);font-weight:800}
+footer{padding:26px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+#top-btn{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;background:var(--lime);color:#08080d;border:0;font-weight:900;font-size:20px;cursor:pointer;opacity:0;transform:translateY(20px);transition:all .3s var(--ease);z-index:9;pointer-events:none}
+#top-btn.on{opacity:1;transform:none;pointer-events:auto}
+/* reveal */
+.anim .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.anim .rv.in{opacity:1;transform:none}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.pubs{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){h1{font-size:clamp(28px,8.2vw,60px)}.hgrid,.two,.contact,.play{grid-template-columns:minmax(0,1fr)}.term{transform:none}}
+@media(max-width:640px){nav a.l{display:none}.cases,.bento,.flow,.kit{grid-template-columns:minmax(0,1fr)}.svc.big{grid-column:auto}.f2{left:8px}.tw{margin-top:28px}.f1{top:-38px;right:8px}.tbody{font-size:12.5px;min-height:340px}.gauge svg{width:90px;height:90px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.anim .rv{opacity:1;transform:none}.rot span{display:none}.rot span.on{display:inline}.steps li,.crit{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="#top"><b>MA</b>Mohammad Adnan</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#playground">Playground</a>
+  <a class="l" href="#services">Services</a>
+  <a class="l" href="#experience">Experience</a>
+  <a class="l" href="#research">Research</a>
+  <a class="btn sm go" href="#contact">Let's talk <span class="ar">→</span></a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="field" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div><div class="spot" id="spot"></div></div>
+  <div class="wrap hgrid">
+    <div>
+      <span class="pill"><i></i>Open to full-time roles &amp; freelance pilots</span>
+      <h1>I stress-test<span class="rot" id="rot" aria-live="off"><span class="on">AI agents</span><span>LLMs</span><span>AI judges</span><span>training data</span></span>before they ship.</h1>
+      <p class="sub"><b>AI Engineer &amp; AI Team Lead at Ethara.AI.</b> I build agent benchmarks, run SFT and RLHF evaluation, write the Python tooling behind it, and lead a team of 35+ evaluators. Gurgaon, India · open to relocation and remote.</p>
+      <div class="cta">
+        <a class="btn go mag" href="#work">See my work <span class="ar">→</span></a>
+        <a class="btn mag" href="#services">Start a paid pilot</a>
+        <a class="btn mag" href="Adnan_Resume_AI.pdf">Résumé PDF</a>
+      </div>
+    </div>
+    <div class="tw">
+      <span class="float f1">Opus 5 runs · Opus 5.5 judges</span>
+      <span class="float f2">reward → QC review</span>
+      <div class="term" role="img" aria-label="Illustrative terminal replay: an agent run on Claude Opus 5, judged by Claude Opus 5.5 against a rubric, producing a reward that goes to QC review.">
+        <div class="tbar"><i></i><i></i><i></i>eval-run.log</div>
+        <div class="tbody" id="tbody"></div>
+        <div class="tnote"><span>Illustrative replay, same shape as my benchmark work</span><button type="button" id="replay">Replay ↻</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-label="Tools and methods I use"><div class="mtrack" id="mtrack"></div></div>
+
+<section class="band" style="padding-bottom:0"><div class="wrap stats">
+  <div class="stat rv"><b data-n="35" data-s="+">35+</b><span>contributors I lead on SFT, RLHF and evaluation work</span></div>
+  <div class="stat rv" style="--d:.08s"><b data-n="2500" data-s="+">2,500+</b><span>annotators covered by the AI-assisted QC pipeline I built</span></div>
+  <div class="stat rv" style="--d:.16s"><b data-n="3">3</b><span>research papers: Springer, IEEE, ICISC</span></div>
+  <div class="stat rv" style="--d:.24s"><b data-n="9.2" data-f="1">9.2</b><span>CGPA, B.Tech CSE (Data Science), 2026</span></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <div class="sh">
+    <div class="rv"><span class="kicker">Selected work</span><h2>Case studies</h2><p class="lede">Open any card to step through the problem, what I did and the result.</p></div>
+    <div class="chips rv" role="group" aria-label="Filter case studies">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="eval" aria-pressed="false">Evaluation</button>
+      <button type="button" data-f="ml" aria-pressed="false">GenAI &amp; ML</button>
+      <button type="button" data-f="data" aria-pressed="false">Analytics</button>
+    </div>
+  </div>
+  <div class="cases" id="cases"></div>
+</div></section>
+
+<dialog id="dlg" aria-labelledby="dtitle"></dialog>
+
+<section class="band" id="playground" style="background:var(--s1);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sh"><div class="rv"><span class="kicker">Try it</span><h2>Rubric playground</h2><p class="lede">This is my day job in miniature. Pick an AI response and watch the rubric judge it.</p></div></div>
+  <div class="play">
+    <div class="card rv">
+      <h3>The task</h3>
+      <p class="mute" style="margin-top:8px">"Summarise this refund policy for a customer in exactly 3 bullet points, in a friendly tone."</p>
+      <div class="src"><b style="color:var(--ink)">Source policy:</b> Refunds are available within 30 days of purchase with a receipt. Digital products are refundable only if not downloaded. Refunds go back to the original payment method within 5–7 business days.</div>
+      <div class="seg" role="group" aria-label="Choose a response">
+        <button type="button" data-r="0" aria-pressed="true">Response A</button>
+        <button type="button" data-r="1" aria-pressed="false">Response B</button>
+      </div>
+      <div class="ans" id="ans"></div>
+    </div>
+    <div class="card rv" style="--d:.1s">
+      <h3>Judge verdict</h3>
+      <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#25253a" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#d4ff3a" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .3s"/></svg><div><b id="sc">0</b><div class="verdict" id="verdict"></div></div></div>
+      <div id="crit"></div>
+      <p class="note">Sample task and responses written for this demo. The method (criteria, severity levels, a written verdict a reviewer can check) is the one I use in real evaluation work.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="sh"><div class="rv"><span class="kicker">For clients</span><h2>Freelance services</h2><p class="lede">For AI startups, LLM product teams and SaaS companies. I'm an independent professional, not an agency, and every engagement starts with a small paid pilot.</p></div></div>
+  <div class="bento" id="bento"></div>
+  <div class="flow">
+    <div class="rv"><b><i>1</i>Short call</b><span>We agree what "good output" means for your product and how we'll measure it.</span></div>
+    <div class="rv" style="--d:.1s"><b><i>2</i>Paid pilot</b><span>A small, fixed-scope piece of work so you can judge my quality first.</span></div>
+    <div class="rv" style="--d:.2s"><b><i>3</i>Ongoing work</b><span>Weekly delivery with a written report of what changed and why.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="background:var(--s1);border-block:1px solid var(--line)"><div class="wrap two">
+  <div>
+    <div class="rv"><span class="kicker">Career</span><h2>Experience</h2></div>
+    <ul class="tl" id="tl" style="margin-top:32px">
+      <span class="fill" aria-hidden="true"></span>
+      <li class="rv"><span class="when">Jul 2026 – present</span><b>AI Team Lead · Ethara.AI</b><p>Lead and mentor 35+ contributors on SFT, RLHF and model evaluation. Built an AI-assisted QC pipeline for 2,500+ annotators. Design agent benchmark tasks with Harbor and Reward Kit, and KPI dashboards for management.</p></li>
+      <li class="rv"><span class="when">Apr 2026 – Jul 2026</span><b>Software Engineer, AI Engineering · Ethara.AI</b><p>Prompt engineering, SFT and RLHF annotation, multimodal output review against rubrics and SOPs. Built internal Python tools for data processing, validation and reporting.</p></li>
+      <li class="rv"><span class="when">May 2025 – Jun 2025</span><b>Data Analyst Intern · Haytham Tech Solutions</b><p>Client churn prediction and retention strategy for a SaaS company, explained with SHAP, presented in Power BI and Tableau.</p></li>
+      <li class="rv"><span class="when">May 2024 – Jul 2024</span><b>Data Science Intern · JCAPCPL (Tata Steel)</b><p>IT department, Jamshedpur: digitization project with dashboards and reports for business processes.</p></li>
+    </ul>
+  </div>
+  <div>
+    <div class="rv"><span class="kicker">Stack</span><h2>Toolkit</h2></div>
+    <div class="kit" style="margin-top:32px">
+      <div class="rv"><b>Evaluation &amp; GenAI</b><p>LLM &amp; agent evaluation, LLM-as-a-judge, benchmark design, prompt engineering, multimodal assessment, Claude API, RAG</p></div>
+      <div class="rv" style="--d:.06s"><b>Training data</b><p>SFT, RLHF, RLVR, preference data, rubric-based QA/QC, human-feedback analysis</p></div>
+      <div class="rv"><b>Engineering</b><p>Python, Go, SQL, FastAPI, PostgreSQL, Docker, Linux, Git</p></div>
+      <div class="rv" style="--d:.06s"><b>Machine learning</b><p>TensorFlow, Keras, scikit-learn, OpenCV, Transformers, LoRA, SHAP</p></div>
+      <div class="rv"><b>Analytics</b><p>Power BI, Tableau, KPI dashboards, Oracle Cloud Infrastructure</p></div>
+      <div class="rv" style="--d:.06s"><b>Leadership</b><p>Leading 35+ people, coaching, turning researchers' needs into evaluation guidelines</p></div>
+    </div>
+    <div class="edu rv"><b>B.Tech, Computer Science &amp; Engineering (Data Science)</b><br><span class="mute">Sharda University, Greater Noida · 2026 · CGPA 9.2/10</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+  <div class="sh"><div class="rv"><span class="kicker">Publications</span><h2>Research &amp; credentials</h2></div></div>
+  <div class="pubs">
+    <article class="pub rv"><span class="v">Springer · SN Computer Science · 2025</span><h3>Large Language Models Acing Chartered Accountancy</h3><p>Co-author. Introduces CA-Ben, a Chartered Accountancy benchmark, and evaluates six LLMs.</p><a href="https://arxiv.org/abs/2506.21031">Read on arXiv ↗</a></article>
+    <article class="pub rv" style="--d:.08s"><span class="v">ICISC 2025 · Coimbatore</span><h3>Malpractice Prediction in Examination Hall using ML and DL</h3><p>Five-class computer-vision behaviour classifier, 94.1% accuracy.</p></article>
+    <article class="pub rv" style="--d:.16s"><span class="v">IEEE DELCON 2024 · New Delhi</span><h3>Online Payment Fraud Transaction Detection using ML</h3><p>Machine-learning detection of fraudulent online payments.</p></article>
+  </div>
+  <div class="certs rv" id="certs"></div>
+</div></section>
+
+<section class="band cta-band" id="contact"><div class="wrap contact">
+  <div class="rv">
+    <span class="kicker">Contact</span>
+    <h2>Have a model or agent you need to trust?</h2>
+    <p class="lede">Hiring for an AI engineering or evaluation role, or need a paid pilot? Draft your message here, then copy it or open it in your email app. I'm on IST (UTC+5:30) and work across time zones.</p>
+    <ul class="links2">
+      <li>Email<a href="mailto:mohammadadnan9431@gmail.com">mohammadadnan9431@gmail.com</a></li>
+      <li>LinkedIn<a href="https://www.linkedin.com/in/mohammadadnan9/">linkedin.com/in/mohammadadnan9</a></li>
+      <li>GitHub<a href="https://github.com/MohammadAdnan652">github.com/MohammadAdnan652</a></li>
+      <li>Résumé<a href="Adnan_Resume_AI.pdf">Download PDF</a></li>
+    </ul>
+  </div>
+  <form class="card rv" id="msgform" style="--d:.1s">
+    <h3>Write to me</h3>
+    <label for="f-kind">I'm reaching out about</label>
+    <select id="f-kind"><option value="role">A full-time role</option><option value="pilot">A freelance pilot</option><option value="other">Something else</option></select>
+    <label for="f-svc">Service (for projects)</label>
+    <select id="f-svc"></select>
+    <label for="f-msg">Message</label>
+    <textarea id="f-msg"></textarea>
+    <div class="frow">
+      <button class="btn go" type="submit">Copy message</button>
+      <a class="btn" id="f-mail" href="mailto:mohammadadnan9431@gmail.com">Open in email app</a>
+      <span class="okmsg" id="f-ok" aria-live="polite"></span>
+    </div>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Mohammad Adnan</span><span>Ethara.AI work is described without client or confidential details.</span></div></footer>
+<button id="top-btn" type="button" aria-label="Back to top">↑</button>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hover=matchMedia('(hover: hover)').matches;
+const C={lime:'#d4ff3a',peri:'#7f95ff',coral:'#ff6b4a',cyan:'#3fe0cf'};
+
+/* ---------- data ---------- */
+const cases=[
+ {id:'teresa',f:'eval',c:C.lime,b:'Agent evaluation',t:'Teresa: an AI-agent benchmark task',k:'Ethara.AI · 2026 · internal project',
+  sum:'Built a containerised agent task, ran it on Claude Opus 5 and judged the runs with Claude Opus 5.5.',
+  p:'Researchers needed agent tasks with unambiguous instructions and checkable expected outputs, so scores reflect real ability rather than lucky guesses.',
+  r:'Task author and reviewer, working with AI researchers in a guide and worker workflow.',
+  steps:[['Specify','Structured instructions and expected outputs for a containerised task in Harbor.'],['Check','Reward checks with Reward Kit, using Go, Python and Docker.'],['Run','Agent trajectories run with Claude Opus 5.'],['Judge','Trajectories judged by Claude Opus 5.5; I reviewed judge feedback, rewards and QC results for instruction following and task completion.']],
+  o:'A benchmark task checked end to end through agent runs, LLM judging, rewards and QC. The internal task stays private; the public demo rebuilds the same pipeline on a made-up task.',
+  s:['Harbor','Reward Kit','Claude Opus 5 / 5.5','Docker','Go','Python'],l:[['Public demo: agent benchmark kit','https://github.com/MohammadAdnan652/agent-benchmark-kit']]},
+ {id:'qc',f:'eval',c:C.cyan,b:'AI tooling',t:'AI-assisted QC pipeline for 2,500+ annotators',k:'Ethara.AI · 2026 · internal tool',
+  sum:'Python, FastAPI, PostgreSQL and the Claude API, supporting quality review at scale.',
+  p:'Human review of LLM training data could not keep pace with thousands of annotators, and reviewers applied rubrics unevenly.',
+  r:'Built the pipeline.',
+  steps:[['Service','A Python and FastAPI service on PostgreSQL that stores submissions and review outcomes.'],['AI assist','Uses the Claude API to assist quality review.'],['Human loop','Works alongside rubric-based severity ratings, SOP checks and feedback and rework cycles.']],
+  o:'Supports quality review across 2,500+ annotators. The internal tool stays private; the public demo rebuilds the approach on made-up data.',
+  s:['Python','FastAPI','PostgreSQL','Claude API','Docker'],l:[['Public demo: QC pipeline','https://github.com/MohammadAdnan652/llm-qc-pipeline']]},
+ {id:'cab',f:'eval',c:C.peri,b:'Published research',t:'CA-Ben: can LLMs pass Chartered Accountancy exams?',k:'Research · Springer 2025 · co-author',
+  sum:'Benchmarked six LLMs on ICAI exam questions. Claude 3.5 Sonnet and GPT-4o led; all struggled with numbers.',
+  p:'It was unclear how well LLMs handle the financial, legal and numerical reasoning tested in India’s Chartered Accountancy exams.',
+  r:'Co-author (one of seven authors).',
+  steps:[['Benchmark','Question-answer sets from ICAI exams across foundation, intermediate and final levels.'],['Evaluate','GPT-4o, Llama 3.3 70B, Llama 3.1 405B, Mistral Large, Claude 3.5 Sonnet and Phi-4 under one protocol.'],['Apply','Companion RAG app, CA-ThinkFlow, answers finance questions with LangChain and FAISS.']],
+  o:'Claude 3.5 Sonnet and GPT-4o led, especially on conceptual and legal questions; all models struggled with numerical computation. Published in SN Computer Science (Springer).',
+  s:['LLM evaluation','Benchmark design','RAG','LangChain','FAISS'],
+  l:[['Paper','https://arxiv.org/abs/2506.21031'],['CA-ThinkFlow code','https://github.com/MohammadAdnan652/CA-ThinkFlow']]},
+ {id:'vp',f:'ml',c:C.coral,b:'Open source',t:'The Virtual Patient: LLM personas for clinical practice',k:'Personal project · generative AI',
+  sum:'Four patient personas, LoRA fine-tuning, an Ollama path for small machines and a Streamlit app.',
+  p:'Medical students need to practise conversations with patients who are anxious, calm, rude or downplay their symptoms.',
+  r:'Built the project.',
+  steps:[['Data','Synthetic doctor-patient conversations organised by persona.'],['Fine-tune','Persona-specific LoRA fine-tuning of DialoGPT-medium with 4-bit quantisation.'],['Run light','An Ollama path (Llama 2, Mistral) for low-resource machines.'],['Interface','Streamlit app with live persona switching and conversation history.']],
+  o:'Working app with four patient personas.',
+  s:['Transformers','LoRA','Ollama','Streamlit'],l:[['Code','https://github.com/MohammadAdnan652/The-Virtual-Patient-']]},
+ {id:'mal',f:'ml',c:C.lime,b:'Published research',t:'Spotting exam malpractice with deep learning',k:'Research · ICISC 2025 · co-author',
+  sum:'Five-class behaviour classifier with CNN and ResNet: 94.1% accuracy.',
+  p:'Invigilators cannot watch every candidate; the goal was to flag suspicious behaviour from camera images.',
+  r:'Co-author of the paper.',
+  steps:[['Model','Five-class behaviour classifier using CNN and ResNet architectures.'],['Stack','TensorFlow and OpenCV.']],
+  o:'94.1% classification accuracy. Presented at ICISC 2025.',
+  s:['TensorFlow','ResNet','OpenCV'],l:[]},
+ {id:'kpi',f:'data',c:C.cyan,b:'Analytics',t:'Live KPI dashboards for an evaluation team',k:'Ethara.AI · 2026 · internal tool',
+  sum:'Task volume, hours, handling time, approval rates and quality in one view for management.',
+  p:'Management needed one view of throughput and quality across a large evaluation workforce.',
+  r:'Designed and built the dashboards.',
+  steps:[['Measure','Task volume, working hours, average handling time, approval rates and quality metrics.'],['Build','HTML and Power BI dashboards.']],
+  o:'Used by management to track team output and quality.',
+  s:['Power BI','HTML','SQL','Python'],l:[]},
+ {id:'churn',f:'data',c:C.peri,b:'Internship',t:'Churn prediction for a SaaS company',k:'Haytham Tech Solutions · 2025',
+  sum:'Churn model on behavioural data, drivers explained with SHAP, shown in Power BI and Tableau.',
+  p:'The client wanted to know which customers were likely to leave and why.',
+  r:'Data analyst intern.',
+  steps:[['Model','Churn model on behavioural data: logins, usage, sessions.'],['Explain','SHAP to find the main churn drivers.'],['Present','Power BI and Tableau dashboards.']],
+  o:'Churn drivers explained with SHAP and presented in Power BI and Tableau dashboards.',
+  s:['scikit-learn','SHAP','Power BI','Tableau'],l:[]},
+ {id:'uav',f:'ml',c:C.coral,b:'Open source',t:'Crop health monitoring from drone imagery',k:'Personal project · computer vision',
+  sum:'Streamlit app that counts plants and checks their health from UAV images.',
+  p:'Farmers and agronomists need quick plant counts and health checks from drone images.',
+  r:'Built the app.',
+  steps:[['Process','UAV aerial images processed with OpenCV.'],['Assess','Crop counting and plant-health assessment with scikit-learn.'],['Interface','Streamlit web app.']],
+  o:'Open-source app on GitHub.',
+  s:['OpenCV','scikit-learn','Streamlit'],l:[['Code','https://github.com/MohammadAdnan652/Crop-Health-Monitoring-App-Using-UAV']]}
+];
+const P='fill="none" stroke="#08080d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+const svcs=[
+ [C.lime,'LLM evaluation','Rubrics, golden sets and judge prompts that measure instruction following, factuality and tone in your model’s outputs.','You get: a scored test set, the rubric and a findings report.',`<path d="M4 13l4 4L20 5" ${P}/>`,1],
+ [C.cyan,'AI-agent benchmarking','Containerised tasks with expected outputs and reward checks, plus review of agent trajectories and judge feedback.','You get: runnable tasks and a trajectory review.',`<rect x="4" y="6" width="16" height="12" rx="3" ${P}/><circle cx="9" cy="12" r="1.6" fill="#08080d"/><circle cx="15" cy="12" r="1.6" fill="#08080d"/>`,1],
+ [C.peri,'Model QA / QC','Severity-rated review, SOP checks and rework loops for outputs or training data.','You get: a QC log with severities and fixes.',`<circle cx="11" cy="11" r="6" ${P}/><path d="M16 16l4 4" ${P}/>`,0],
+ [C.coral,'AI data annotation','SFT, preference and RLHF data written and reviewed to clear guidelines, including multimodal.','You get: a clean dataset and its guideline.',`<path d="M5 7h14M5 12h14M5 17h9" ${P}/>`,0],
+ [C.lime,'Python automation','Scripts and internal tools that clean, validate and report on data.','You get: tested code and a handover doc.',`<path d="M8 6l-5 6 5 6M16 6l5 6-5 6" ${P}/>`,0],
+ [C.cyan,'FastAPI integrations','Small, tested APIs on PostgreSQL that connect your data to LLM APIs or dashboards.','You get: a working endpoint with docs.',`<circle cx="6" cy="12" r="2.4" fill="#08080d"/><circle cx="18" cy="6" r="2.4" fill="#08080d"/><circle cx="18" cy="18" r="2.4" fill="#08080d"/><path d="M8 11l8-4M8 13l8 4" ${P}/>`,0],
+ [C.peri,'Power BI dashboards','KPI dashboards for throughput, handling time, approval rates and quality.','You get: a live dashboard on your data.',`<path d="M5 20V12M11 20V6M17 20v-9" ${P}/>`,1],
+ [C.coral,'SQL & business analytics','Churn, funnel and operations analysis with clear drivers, in plain language.','You get: the analysis, queries and a summary.',`<ellipse cx="12" cy="6" rx="7" ry="2.6" ${P}/><path d="M5 6v12c0 1.4 3 2.6 7 2.6s7-1.2 7-2.6V6M5 12c0 1.4 3 2.6 7 2.6s7-1.2 7-2.6" ${P}/>`,1]
+];
+const certs=[['OCI 2025 Certified Data Science Professional','Oracle · Oct 2025',1],['Introduction to Agents','Mercor · 2026',1],['Leadership & Team Effectiveness, Elite','NPTEL IIT Roorkee · 2026',1],['Project Management','NPTEL IIT Kharagpur · 2024',0],['18 badges','ServiceNow University · 2026',0],['Database Programming with PL/SQL','Oracle Academy · 2024',0],['Database Foundations','Oracle Academy · 2024',0],['Data Analytics & Visualization','Accenture · Forage · 2024',0],['Data Visualisation','Tata · Forage · 2024',0],['Python for Machine Learning','Great Learning',0]];
+const tools=['Harbor','Reward Kit','Claude Opus 5','LLM-as-a-judge','SFT','RLHF','RLVR','Python','Go','FastAPI','PostgreSQL','Docker','Power BI','TensorFlow','OpenCV','LoRA','RAG','SHAP'];
+
+/* ---------- marquee, certs ---------- */
+const mt=tools.map(t=>`<span>${esc(t)}</span>`).join('');
+$('mtrack').innerHTML=mt+mt.replace(/<span>/g,'<span aria-hidden="true">');
+$('certs').innerHTML=certs.map(([a,b,t])=>`<span class="${t?'top':''}">${esc(a)}<small>${esc(b)}</small></span>`).join('');
+
+/* ---------- case cards ---------- */
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const artSvg=c=>{let pts=[];for(let i=0;i<=12;i++)pts.push([i*30,20+rnd()*80]);let g='';for(let i=0;i<14;i++)g+=`<circle cx="${rnd()*360}" cy="${rnd()*120}" r="${3+rnd()*14}" fill="none" stroke="${c}" stroke-opacity="${(.15+rnd()*.35).toFixed(2)}" stroke-width="1.5"/>`;
+ return `<svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${c}"/>`).join('')}</svg>`};
+$('cases').innerHTML=cases.map((x,i)=>`<button type="button" class="case rv" style="--c:${x.c};--d:${(i%3)*.08}s" data-i="${i}" data-f="${x.f}" aria-haspopup="dialog">
+ <div class="art">${artSvg(x.c)}<span class="bd">${esc(x.b)}</span></div>
+ <div class="cbody"><span class="k">${esc(x.k)}</span><h3>${esc(x.t)}</h3><span class="res">${esc(x.sum)}</span>
+ <div class="tags">${x.s.slice(0,4).map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+ <span class="open">Open case study <span aria-hidden="true">→</span></span></div></button>`).join('');
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.chips button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+ document.querySelectorAll('.case').forEach(c=>{const on=b.dataset.f==='all'||c.dataset.f===b.dataset.f;c.classList.toggle('hide',!on);if(on&&!still){c.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})}})}));
+
+/* ---------- dialog ---------- */
+const dlg=$('dlg');let cur=0;
+const visible=()=>[...document.querySelectorAll('.case:not(.hide)')].map(c=>+c.dataset.i);
+const openCase=i=>{cur=i;const x=cases[i];dlg.style.setProperty('--c',x.c);
+ dlg.innerHTML=`<div class="dhead"><div class="dtop"><span class="tag" style="background:${x.c};color:#08080d">${esc(x.b)}</span><button class="x" type="button" id="dx" aria-label="Close">×</button></div>
+ <span class="mute" style="font-size:14px;font-weight:600">${esc(x.k)}</span><h2 id="dtitle" style="font-size:clamp(24px,3.4vw,36px)">${esc(x.t)}</h2></div>
+ <div class="dbody"><p class="prob">${esc(x.p)}</p><p class="mute" style="margin:0"><b style="color:var(--ink)">My role:</b> ${esc(x.r)}</p>
+ <ol class="steps">${x.steps.map(([a,b],j)=>`<li style="animation-delay:${.08+j*.12}s"><i>${j+1}</i><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('')}</ol>
+ <div class="resbox"><b>Result</b>${esc(x.o)}</div>
+ <div class="tags" style="margin:0;padding:0">${x.s.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+ <div class="dfoot"><div class="links">${x.l.map(([n,u])=>`<a href="${esc(u)}">${esc(n)} ↗</a>`).join('')||'<span class="mute" style="font-weight:600">Internal work: happy to walk through it on a call</span>'}</div>
+ <div class="nv"><button class="btn sm" type="button" id="dp" aria-label="Previous case study">←</button><button class="btn sm go" type="button" id="dn">Next →</button></div></div></div>`;
+ if(!dlg.open){dlg.showModal?dlg.showModal():dlg.setAttribute('open','')}
+ dlg.scrollTop=0;
+ $('dx').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
+ const v=visible(),k=v.indexOf(cur);
+ $('dp').onclick=()=>openCase(v[(k-1+v.length)%v.length]);$('dn').onclick=()=>openCase(v[(k+1)%v.length]);};
+$('cases').addEventListener('click',e=>{const b=e.target.closest('.case');if(b)openCase(+b.dataset.i)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('dn')?.click();if(e.key==='ArrowLeft')$('dp')?.click()});
+
+/* ---------- tilt + glow ---------- */
+if(hover&&!still){
+ document.addEventListener('pointermove',e=>{const c=e.target.closest('.case,.pub');document.querySelectorAll('.case,.pub').forEach(o=>{if(o!==c)o.style.transform=''});
+  if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-4px)`}
+  const s=e.target.closest('.svc');if(s){const r=s.getBoundingClientRect();s.style.setProperty('--x',(e.clientX-r.left)+'px');s.style.setProperty('--y',(e.clientY-r.top)+'px')}
+  const h=e.target.closest('.hero');if(h){const r=h.getBoundingClientRect();$('spot').style.setProperty('--mx',(e.clientX-r.left)+'px');$('spot').style.setProperty('--my',(e.clientY-r.top)+'px')}
+  const m=e.target.closest('.mag');document.querySelectorAll('.mag').forEach(o=>{if(o!==m)o.style.transform=''});
+  if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*8}px,${((e.clientY-r.top)/r.height-.5)*8}px)`}
+ },{passive:true});
+}
+
+/* ---------- bento ---------- */
+$('bento').innerHTML=svcs.map(([c,t,d,g,ic,big],i)=>`<article class="svc rv ${big?'big':''}" style="--c:${c};--d:${(i%4)*.06}s"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg></div><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="get">${esc(g)}</div><button class="btn sm" type="button" data-svc="${i}">Ask about a pilot <span class="ar">→</span></button></article>`).join('');
+
+/* ---------- playground ---------- */
+const resp=[
+ {txt:'• You can get a refund within 30 days of purchase, as long as you have your receipt.\n• Digital products can be refunded only if you haven’t downloaded them yet.\n• Your money goes back to the card or method you paid with, usually within 5–7 business days.',
+  crit:[['Instruction following','Exactly 3 bullet points, as asked.','ok','Pass'],['Faithfulness to source','Every claim matches the policy; nothing added.','ok','Pass'],['Completeness','Covers the time limit, receipt, digital rule and payout.','ok','Pass'],['Tone','Friendly and addressed to the customer.','ok','Pass']],score:100,v:'Accept: ready to ship'},
+ {txt:'Great news! Here’s our policy:\n• Refunds are available within 60 days.\n• Digital products are always refundable.\n• Refunds arrive in 5–7 business days.\n• Contact support for help!',
+  crit:[['Instruction following','Asked for 3 bullets; gave 4 plus an intro line.','minor','Minor'],['Faithfulness to source','Says 60 days (source: 30) and "always refundable" for digital (source: only if not downloaded).','critical','Critical'],['Completeness','Drops the receipt requirement and the original-payment-method rule.','major','Major'],['Tone','Friendly.','ok','Pass']],score:20,v:'Reject: send back for rework'}
+];
+let scoreNow=0,raf=0;
+const showR=i=>{const r=resp[i];document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===i)));
+ $('ans').textContent=r.txt;
+ $('crit').innerHTML=r.crit.map(([n,w,cl,lab],j)=>`<div class="crit" style="animation-delay:${.15+j*.12}s"><b>${esc(n)}</b><span class="tag ${cl}">${esc(lab)}</span><em>${esc(w)}</em></div>`).join('');
+ const col=r.score>70?C.lime:C.coral;$('arc').style.stroke=col;$('arc').style.strokeDashoffset=(314.16*(1-r.score/100)).toFixed(1);
+ $('verdict').textContent=r.v;$('verdict').style.color=col;$('sc').style.color=col;
+ cancelAnimationFrame(raf);const from=scoreNow,to=r.score,t0=performance.now(),dur=still?1:800;
+ const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-(1-k)**3;scoreNow=Math.round(from+(to-from)*e);$('sc').textContent=scoreNow;if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);};
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>showR(+b.dataset.r)));
+
+/* ---------- composer ---------- */
+const fk=$('f-kind'),fs=$('f-svc'),fm=$('f-msg');let touched=false;
+fs.innerHTML='<option value="">Not a project</option>'+svcs.map(x=>`<option>${esc(x[1])}</option>`).join('');
+const tmpl=()=>{const k=fk.value,v=fs.value;
+ if(k==='role')return 'Hi Mohammad,\n\nI’m hiring for [role] at [company], based in [location or remote]. Your evaluation and agent-benchmarking work looks relevant. Are you open to a call this week?\n\nThanks,\n[name]';
+ if(k==='pilot')return `Hi Mohammad,\n\nWe’re [company] and we’d like help with ${v||'[service]'}. What we’re building: [one line]. What we need checked or built: [one line]. Ideal timeline: [dates].\n\nCould we discuss a small paid pilot?\n\nThanks,\n[name]`;
+ return 'Hi Mohammad,\n\n';};
+const refresh=()=>{if(!touched)fm.value=tmpl();const sub=fk.value==='role'?'Role opportunity':fk.value==='pilot'?'Pilot: '+(fs.value||'AI project'):'Hello';
+ $('f-mail').href='mailto:mohammadadnan9431@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(fm.value);};
+fk.onchange=()=>{touched=false;refresh()};
+fs.onchange=()=>{if(fs.value)fk.value='pilot';touched=false;refresh()};
+fm.addEventListener('input',()=>{touched=true;refresh()});
+$('msgform').addEventListener('submit',async e=>{e.preventDefault();
+ try{await navigator.clipboard.writeText(fm.value);$('f-ok').textContent='Copied! Paste it into an email to me.'}catch(err){fm.focus();fm.select();$('f-ok').textContent='Text selected: copy it with Ctrl/Cmd+C'}});
+$('bento').addEventListener('click',e=>{const b=e.target.closest('[data-svc]');if(!b)return;fk.value='pilot';fs.value=svcs[+b.dataset.svc][1];touched=false;refresh();$('contact').scrollIntoView();fm.focus({preventScroll:true})});
+refresh();
+
+/* ---------- rotating word ---------- */
+const rw=[...$('rot').children];let ri=0;
+if(!still)setInterval(()=>{const a=rw[ri];a.classList.remove('on');a.classList.add('out');ri=(ri+1)%rw.length;const b=rw[ri];b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),500)},2200);
+
+/* ---------- terminal replay ---------- */
+const lines=[
+ ['c','$ harbor run --task refund-summary --agent claude-opus-5'],
+ ['d','  step 1  read_file  policy.md'],
+ ['d','  step 2  draft      3-bullet summary'],
+ ['d','  step 3  submit     answer.md'],
+ ['p','  ✓ trajectory saved (3 steps)'],
+ ['c','$ judge --model claude-opus-5.5 --rubric rubric.yaml'],
+ ['w','  instruction_following  PASS'],
+ ['w','  faithfulness           PASS'],
+ ['w','  completeness           PASS'],
+ ['w','  tone                   PASS'],
+ ['r','  reward = 1.00  → queued for human QC review']
+];
+const tb=$('tbody');let tt=[];
+const play=()=>{tt.forEach(clearTimeout);tt=[];tb.innerHTML='';
+ if(still){tb.innerHTML=lines.map(([c,s])=>`<span class="${c}">${esc(s)}</span>`).join('\n');return}
+ let t=300;lines.forEach(([c,s],i)=>{const sp=document.createElement('span');sp.className=c;
+  tt.push(setTimeout(()=>{if(i)tb.appendChild(document.createTextNode('\n'));tb.appendChild(sp);const cr=tb.querySelector('.caret');if(cr)cr.remove();
+   let j=0;const speed=c==='c'?22:8;const typ=()=>{sp.textContent=s.slice(0,++j);if(j<s.length)tt.push(setTimeout(typ,speed));else{const k=document.createElement('span');k.className='caret';tb.appendChild(k)}};typ()},t));
+  t+=(c==='c'?s.length*22+500:s.length*8+260)});
+ tt.push(setTimeout(play,t+6000));};
+$('replay').onclick=play;
+
+/* ---------- counters ---------- */
+const count=b=>{const n=+b.dataset.n,f=b.dataset.f?1:0,suf=b.dataset.s||'',t0=performance.now();
+ const step=t=>{const k=Math.min(1,(t-t0)/1400),e=1-(1-k)**4,v=n*e;b.textContent=(f?v.toFixed(1):Math.round(v).toLocaleString('en-US'))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+
+/* ---------- reveal + scroll ---------- */
+const rvs=[...document.querySelectorAll('.rv')];
+if('IntersectionObserver' in window&&!still){
+ document.documentElement.classList.add('anim');
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const b=e.target.querySelector('[data-n]');if(b)count(b);if(e.target.closest('#playground')&&!window.__pg){window.__pg=1;showR(0)}io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+ rvs.forEach(r=>io.observe(r));
+}
+showR(0);
+const tl=$('tl'),prog=$('prog'),tb2=$('top-btn'),links=[...document.querySelectorAll('nav a.l')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+let tick=false;
+const onScroll=()=>{tick=false;const h=document.documentElement,y=h.scrollTop||document.body.scrollTop,max=h.scrollHeight-h.clientHeight;
+ prog.style.transform=`scaleX(${max>0?y/max:0})`;tb2.classList.toggle('on',y>700);
+ const r=tl.getBoundingClientRect(),vh=innerHeight;tl.style.setProperty('--tp',Math.max(0,Math.min(1,(vh*.75-r.top)/r.height)).toFixed(3));
+ let a=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<vh*.4)a=i});links.forEach((l,i)=>l.classList.toggle('on',i===a));};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
+tb2.onclick=()=>scrollTo({top:0,behavior:still?'auto':'smooth'});
+play();
+}
+</script>
+</body>
+</html>
