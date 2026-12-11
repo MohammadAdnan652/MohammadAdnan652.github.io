@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammad Adnan portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of an AI engineer who evaluates LLMs and AI agents. Visitors watch a live terminal replay of an agent run being judged, filter and open case studies, try a rubric playground that scores sample AI answers, browse a bento grid of freelance services, and draft a message. Dark, bold, animated site with lime accents, scrolling tool marquee and pop-in cards, like a modern AI startup landing page.">
+<meta name="claude:search" content="Personal portfolio website of an AI engineer who evaluates LLMs and AI agents. Visitors watch a live terminal replay of an agent run being judged, filter and open case studies, try a rubric playground that scores sample AI answers, browse a bento grid of freelance services, and draft a message. Dark, bold, animated site with blue and teal accents, scrolling tool marquee and pop-in cards, like a modern AI startup landing page.">
 <meta name="description" content="Mohammad Adnan: AI Engineer and AI Team Lead specialising in LLM evaluation, AI-agent benchmarking, AI training-data quality and Python automation. Gurgaon, India; open to relocation and remote work.">
 <meta property="og:title" content="Mohammad Adnan · AI Engineer, LLM & agent evaluation">
 <meta property="og:description" content="Case studies, services and research in LLM evaluation, AI-agent benchmarking and AI data quality.">
@@ -21,10 +21,10 @@
 /* VOICE  bold, modern, alive: an AI-lab landing page for one engineer, energetic but every claim verified
    IDEA   an eval run you can watch: the hero replays an agent run being judged, and the whole site behaves like a live evaluation console
    PICTURE terminal replay of agent run → Opus 5.5 judge → reward, floating over a moving light field
-   COLOUR near-black ground in both themes, electric lime lead, periwinkle support, coral for fails, cyan sparks
+   COLOUR near-black ground in both themes, confident blue lead, teal for passes and support, soft indigo for labels, coral for fails
    TYPE   Unbounded 800 display + Manrope text + JetBrains Mono for the console
    LAYOUT laptop: headline left, console right, marquee band, then bento sections; phone: headline, console, everything stacks */
-:root{color-scheme:dark;--bg:#08080d;--s1:#101018;--s2:#171722;--line:#25253a;--ink:#f5f5fa;--mute:#a7a7bf;--lime:#d4ff3a;--peri:#7f95ff;--coral:#ff6b4a;--cyan:#3fe0cf;--ease:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:dark;--bg:#08080d;--s1:#101018;--s2:#171722;--line:#25253a;--ink:#f5f5fa;--mute:#a7a7bf;--lime:#4d8dff;--peri:#a5b4fc;--coral:#ff6b4a;--cyan:#2dd4bf;--ease:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;scroll-behavior:smooth}
@@ -47,14 +47,14 @@ p{margin:0 0 12px;max-width:66ch}
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
 .logo{font:800 17px Unbounded,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.logo b{width:34px;height:34px;border-radius:10px;background:var(--lime);color:#08080d;display:grid;place-items:center;font-size:14px}
+.logo b{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--lime),var(--cyan));color:#fff;display:grid;place-items:center;font-size:14px}
 nav a.l{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0;position:relative}
 nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--lime);transform:scaleX(0);transition:transform .3s var(--ease)}
 nav a.l:hover,nav a.l.on{color:var(--ink)}
 nav a.l:hover::after,nav a.l.on::after{transform:scaleX(1)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:800;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--s1);cursor:pointer;transition:transform .25s var(--ease),background .25s,border-color .25s;will-change:transform}
 .btn:hover{border-color:var(--ink)}
-.btn.go{background:var(--lime);color:#08080d;border-color:var(--lime)}
+.btn.go{background:var(--lime);color:#fff;border-color:var(--lime)}
 .btn.go:hover{box-shadow:0 0 0 6px color-mix(in srgb,var(--lime) 22%,transparent)}
 .btn.sm{min-height:44px;padding:0 18px;font-size:15px}
 .btn .ar{transition:transform .25s var(--ease)}
@@ -113,7 +113,7 @@ nav a.l:hover::after,nav a.l.on::after{transform:scaleX(1)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--s1);color:var(--mute);font-weight:700;cursor:pointer;transition:all .25s var(--ease)}
 .chips button:hover{color:var(--ink);border-color:var(--mute)}
-.chips button[aria-pressed=true]{background:var(--lime);color:#08080d;border-color:var(--lime)}
+.chips button[aria-pressed=true]{background:var(--lime);color:#fff;border-color:var(--lime)}
 .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .case{position:relative;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:24px;padding:0;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),border-color .3s,opacity .35s,box-shadow .35s;transform-style:preserve-3d}
 .case:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 24px 60px -30px var(--c)}
@@ -163,7 +163,7 @@ dialog[open]{animation:pop .4s var(--ease)}
 .crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line);opacity:0;transform:translateY(8px);animation:sin .45s var(--ease) forwards}
 .crit em{font-style:normal;grid-column:1/-1;color:var(--mute);font-size:15px}
 .tag{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap;align-self:start}
-.ok{background:color-mix(in srgb,var(--lime) 18%,transparent);color:var(--lime)}
+.ok{background:color-mix(in srgb,var(--cyan) 18%,transparent);color:var(--cyan)}
 .minor{background:color-mix(in srgb,#ffd84d 18%,transparent);color:#ffd84d}
 .major,.critical{background:color-mix(in srgb,var(--coral) 20%,transparent);color:var(--coral)}
 .note{font-size:14px;color:var(--mute);margin:14px 0 0}
@@ -183,7 +183,7 @@ dialog[open]{animation:pop .4s var(--ease)}
 .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;position:relative}
 .flow div{background:var(--s2);border:1px solid var(--line);border-radius:20px;padding:20px 22px}
 .flow b{display:flex;align-items:center;gap:12px;font:700 18px Unbounded,sans-serif;margin-bottom:6px}
-.flow b i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--lime);color:#08080d;display:grid;place-items:center;font-size:14px}
+.flow b i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--lime);color:#fff;display:grid;place-items:center;font-size:14px}
 .flow span{color:var(--mute)}
 /* experience */
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px}
@@ -226,7 +226,7 @@ form textarea{min-height:180px;resize:vertical}
 .okmsg{color:var(--lime);font-weight:800}
 footer{padding:26px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-#top-btn{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;background:var(--lime);color:#08080d;border:0;font-weight:900;font-size:20px;cursor:pointer;opacity:0;transform:translateY(20px);transition:all .3s var(--ease);z-index:9;pointer-events:none}
+#top-btn{position:fixed;right:18px;bottom:18px;width:50px;height:50px;border-radius:50%;background:var(--lime);color:#fff;border:0;font-weight:900;font-size:20px;cursor:pointer;opacity:0;transform:translateY(20px);transition:all .3s var(--ease);z-index:9;pointer-events:none}
 #top-btn.on{opacity:1;transform:none;pointer-events:auto}
 /* reveal */
 .anim .rv{opacity:0;transform:translateY(34px) scale(.97);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
@@ -313,7 +313,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     </div>
     <div class="card rv" style="--d:.1s">
       <h3>Judge verdict</h3>
-      <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#25253a" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#d4ff3a" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .3s"/></svg><div><b id="sc">0</b><div class="verdict" id="verdict"></div></div></div>
+      <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#25253a" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#2dd4bf" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .3s"/></svg><div><b id="sc">0</b><div class="verdict" id="verdict"></div></div></div>
       <div id="crit"></div>
       <p class="note">Sample task and responses written for this demo. The method (criteria, severity levels, a written verdict a reviewer can check) is the one I use in real evaluation work.</p>
     </div>
@@ -402,7 +402,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hover=matchMedia('(hover: hover)').matches;
-const C={lime:'#d4ff3a',peri:'#7f95ff',coral:'#ff6b4a',cyan:'#3fe0cf'};
+const C={lime:'#4d8dff',peri:'#a5b4fc',coral:'#ff6b4a',cyan:'#2dd4bf'};
 
 /* ---------- data ---------- */
 const cases=[
@@ -542,7 +542,7 @@ let scoreNow=0,raf=0;
 const showR=i=>{const r=resp[i];document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===i)));
  $('ans').textContent=r.txt;
  $('crit').innerHTML=r.crit.map(([n,w,cl,lab],j)=>`<div class="crit" style="animation-delay:${.15+j*.12}s"><b>${esc(n)}</b><span class="tag ${cl}">${esc(lab)}</span><em>${esc(w)}</em></div>`).join('');
- const col=r.score>70?C.lime:C.coral;$('arc').style.stroke=col;$('arc').style.strokeDashoffset=(314.16*(1-r.score/100)).toFixed(1);
+ const col=r.score>70?C.cyan:C.coral;$('arc').style.stroke=col;$('arc').style.strokeDashoffset=(314.16*(1-r.score/100)).toFixed(1);
  $('verdict').textContent=r.v;$('verdict').style.color=col;$('sc').style.color=col;
  cancelAnimationFrame(raf);const from=scoreNow,to=r.score,t0=performance.now(),dur=still?1:800;
  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-(1-k)**3;scoreNow=Math.round(from+(to-from)*e);$('sc').textContent=scoreNow;if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);};
