@@ -462,7 +462,15 @@ const cases=[
   r:'Built the app.',
   steps:[['Process','UAV aerial images processed with OpenCV.'],['Assess','Crop counting and plant-health assessment with scikit-learn.'],['Interface','Streamlit web app.']],
   o:'Open-source app on GitHub.',
-  s:['OpenCV','scikit-learn','Streamlit'],l:[['Code','https://github.com/MohammadAdnan652/Crop-Health-Monitoring-App-Using-UAV']]}
+  s:['OpenCV','scikit-learn','Streamlit'],l:[['Code','https://github.com/MohammadAdnan652/Crop-Health-Monitoring-App-Using-UAV']]},
+ {id:'sentinel',f:'eval',c:C.lime,b:'AI evaluation tool',t:'SENTINEL AI: checking AI answers against their sources',k:'Personal project · 2026',
+  sum:'Offline web app that tests LLM, RAG and agent answers, shows the evidence, and sends risky ones to a person.',
+  p:'AI assistants sound just as confident when they are wrong. Reading a few answers by hand is slow, hard to repeat and leaves no record.',
+  r:'Project Lead & AI Evaluation Engineer. I led the product concept, defined technical requirements, designed evaluation scenarios, established quality criteria, and directed the testing and validation process. I used Claude Code as an AI-assisted development tool, reviewed implementation outputs, investigated failures, and documented system limitations and results.',
+  steps:[['Check the claims','Splits an answer into claims and compares each one with the source text, using small models that run on an ordinary computer.'],['Separate the causes','Scores the search results apart from the answer, and checks which tools an agent called.'],['Hold risky topics','Medical, legal and financial answers wait for a second person, even with a perfect score.'],['Report','Every decision is kept, with PDF and CSV reports that state the limits.']],
+  o:'Caught 27 of 28 unsupported or contradicted claims in a 42-claim test, with 2 false alarms. In a separate test it spotted 143 of 144 high-stakes topics and wrongly held 10 of 97 ordinary answers, just over the 10% limit. It finds the topic, not harmful advice. AI helped write the test sets, and no expert has checked them.',
+  s:['LLM evaluation','RAG','Python','FastAPI','ONNX Runtime','SQLite'],
+  l:[['Full case study','sentinel-ai/index.html'],['Sample report (PDF)','sentinel-ai/sample-report.pdf']]}
 ];
 const P='fill="none" stroke="#08080d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
 const svcs=[
