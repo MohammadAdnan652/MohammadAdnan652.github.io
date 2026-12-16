@@ -234,19 +234,71 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.pubs{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){h1{font-size:clamp(28px,8.2vw,60px)}.hgrid,.two,.contact,.play{grid-template-columns:minmax(0,1fr)}.term{transform:none}}
 @media(max-width:640px){nav a.l{display:none}.cases,.bento,.flow,.kit{grid-template-columns:minmax(0,1fr)}.svc.big{grid-column:auto}.f2{left:8px}.tw{margin-top:28px}.f1{top:-38px;right:8px}.tbody{font-size:12.5px;min-height:340px}.gauge svg{width:90px;height:90px}}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ph{position:relative;max-width:420px;margin:0 auto;width:100%}
+.ph::after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1.5px solid color-mix(in srgb,var(--peri) 45%,transparent);border-radius:30px;z-index:0}
+.ph .fr{position:relative;z-index:1;border-radius:30px;padding:3px;background:linear-gradient(135deg,var(--lime),var(--cyan) 55%,var(--peri))}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:27px;background:var(--s2)}
+.loc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin-top:34px;font:500 14px 'JetBrains Mono',monospace;color:var(--mute)}
+.loc svg{width:16px;height:16px;flex:none;stroke:var(--cyan)}
+.big{font-size:clamp(19px,2vw,23px);line-height:1.55;color:var(--ink);margin:0 0 16px}
+.about p.m{color:var(--mute);margin:0 0 14px}
+.hl{list-style:none;margin:22px 0 0;padding:20px 22px;background:var(--s1);border:1px solid var(--line);border-radius:22px;display:grid;gap:10px}
+.hl li{position:relative;padding-left:30px;color:#d9dae8}
+.hl li::before{content:"✓";position:absolute;left:4px;top:0;color:var(--cyan);font-weight:800}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+.facts div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.facts small{display:block;font:600 11.5px 'JetBrains Mono',monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.facts b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grp{background:linear-gradient(160deg,color-mix(in srgb,var(--c,var(--lime)) 10%,var(--s1)),var(--s1) 60%);border:1px solid var(--line);border-radius:24px;padding:22px}
+.grp header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.grp .gi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--c,var(--lime)) 45%,var(--line));background:color-mix(in srgb,var(--c,var(--lime)) 14%,transparent);flex:none}
+.grp .gi svg{width:22px;height:22px;stroke:var(--c,var(--lime))}
+.grp h3{font-size:17px;flex:1}
+.grp .ct{font:500 13px 'JetBrains Mono',monospace;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{font:500 13px 'JetBrains Mono',monospace;padding:7px 12px;border-radius:10px;background:var(--s2);border:1px solid var(--line);color:#dcdcec}
+/* build */
+.build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.bc{background:var(--s1);border:1px solid var(--line);border-left:3px solid var(--c,var(--lime));border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.bc .tg{font:600 12px 'JetBrains Mono',monospace;color:var(--c,var(--lime));text-transform:uppercase;letter-spacing:.08em}
+.bc p{color:var(--mute);margin:0}
+.bc ul{margin:0;padding-left:18px;color:#d9dae8}
+.bc li{margin:4px 0}
+.bc .pr{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:6px;font-weight:800;font-size:14px}
+.bc .pr a{color:var(--c,var(--lime));text-decoration:none}
+.bc .pr a:hover{text-decoration:underline}
+.bc .pr span{color:var(--mute);font-weight:600}
+/* mobile menu */
+#mb{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;place-items:center}
+#mb svg{width:22px;height:22px;stroke:currentColor}
+@media(max-width:1000px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.about,.build{grid-template-columns:minmax(0,1fr)}}
+a.l.mob{display:none}
+@media(max-width:640px){.stack{grid-template-columns:minmax(0,1fr)}nav .btn.sm{display:none}#mb{display:grid;order:2}nav.open a.l{display:block;width:100%;order:3;padding:12px 0;border-top:1px solid var(--line)}nav.open a.l.mob{color:var(--lime);font-weight:800}nav .wrap{row-gap:0}}
+/* performance: lighter effects on phones and tablets */
+@media(max-width:900px),(hover:none){.blob{animation:none}nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in srgb,var(--bg) 96%,transparent)}}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.anim .rv{opacity:1;transform:none}.rot span{display:none}.rot span.on{display:inline}.steps li,.crit{opacity:1;transform:none}}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohammad Adnan","jobTitle":"AI Engineer & AI Team Lead","worksFor":{"@type":"Organization","name":"Ethara.AI"},"address":{"@type":"PostalAddress","addressLocality":"Gurgaon","addressCountry":"IN"},"alumniOf":"Sharda University","url":"https://mohammadadnan652.github.io/","image":"https://mohammadadnan652.github.io/assets/adnan-640.webp","sameAs":["https://www.linkedin.com/in/mohammadadnan9/","https://github.com/MohammadAdnan652"],"knowsAbout":["LLM evaluation","RAG evaluation","AI agent benchmarking","FastAPI","Python","RLHF","SFT"]}</script>
 </head>
 <body>
 <div id="prog"></div>
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="#top"><b>MA</b>Mohammad Adnan</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#stack">Stack</a>
   <a class="l" href="#work">Work</a>
-  <a class="l" href="#playground">Playground</a>
   <a class="l" href="#services">Services</a>
   <a class="l" href="#experience">Experience</a>
   <a class="l" href="#research">Research</a>
+  <a class="l mob" href="#contact">Let's talk →</a>
   <a class="btn sm go" href="#contact">Let's talk <span class="ar">→</span></a>
+  <button id="mb" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></nav>
 
 <header class="hero" id="top">
@@ -281,6 +333,50 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="stat rv" style="--d:.08s"><b data-n="2500" data-s="+">2,500+</b><span>annotators covered by the AI-assisted QC pipeline I built</span></div>
   <div class="stat rv" style="--d:.16s"><b data-n="3">3</b><span>research papers: Springer, IEEE, ICISC</span></div>
   <div class="stat rv" style="--d:.24s"><b data-n="9.2" data-f="1">9.2</b><span>CGPA, B.Tech CSE (Data Science), 2026</span></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap">
+  <div class="sh"><div class="rv"><span class="kicker">About</span><h2>Engineer who checks the AI before anyone trusts it</h2></div></div>
+  <div class="about">
+    <div class="rv">
+      <div class="ph"><div class="fr"><img src="assets/adnan-640.webp" width="640" height="800" alt="Portrait of Mohammad Adnan" loading="lazy" decoding="async"></div></div>
+      <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Gurgaon, India · IST (UTC+5:30) · remote / relocation</div>
+    </div>
+    <div class="rv" style="--d:.08s">
+      <p class="loc" style="justify-content:flex-start;margin:0 0 14px">now: leading an eval team at Ethara.AI · building SENTINEL AI in the open</p>
+      <p class="big">I'm an AI Engineer and AI Team Lead at Ethara.AI. I work where LLMs meet real-world quality: evaluating models and AI agents, building the Python and FastAPI tooling around them, and leading the people who review their output.</p>
+      <p class="m">Day to day that means rubric-based evaluation of SFT, RLHF and multimodal data, agent benchmark tasks in Harbor and Docker, and an AI-assisted QC pipeline (Python, FastAPI, PostgreSQL, Claude API) that supports quality review across 2,500+ annotators.</p>
+      <p class="m">Outside work I built SENTINEL AI, an open-source platform that checks LLM, RAG and agent answers claim by claim against their sources. I care about the unglamorous parts that make AI trustworthy: measurable rubrics, tests that run in CI, honest limits and reports someone else can act on.</p>
+      <ul class="hl">
+        <li>Lead and mentor 35+ contributors on LLM post-training (SFT, RLHF) and evaluation</li>
+        <li>Built an AI-assisted QC pipeline used for quality review across 2,500+ annotators</li>
+        <li>Created SENTINEL AI: offline LLM, RAG and agent evaluation with 476 automated tests</li>
+        <li>Published in Springer and IEEE · Oracle Cloud Infrastructure 2025 Certified Data Science Professional</li>
+      </ul>
+      <div class="facts">
+        <div><small>Role</small><b>AI Engineer · LLM Evaluation</b></div>
+        <div><small>Work mode</small><b>Remote or relocation</b></div>
+        <div><small>Education</small><b>B.Tech CSE (Data Science), 9.2 CGPA</b></div>
+        <div><small>Open to</small><b>Full-time roles &amp; paid pilots</b></div>
+      </div>
+      <div class="cta"><a class="btn go" href="Adnan_Resume_AI.pdf">Download résumé (PDF) <span class="ar">→</span></a><a class="btn" href="https://www.linkedin.com/in/mohammadadnan9/">LinkedIn ↗</a><a class="btn" href="https://github.com/MohammadAdnan652">GitHub ↗</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="stack" style="background:var(--s1);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sh"><div class="rv"><span class="kicker">Tech stack</span><h2>Tools I use to ship</h2><p class="lede">Grouped by where they sit in the work. Every item is on my résumé or in a public repo.</p></div></div>
+  <div class="stack" id="stk"></div>
+</div></section>
+
+<section class="band" id="build"><div class="wrap">
+  <div class="sh"><div class="rv"><span class="kicker">AI engineering</span><h2>RAG, APIs, agents and automation</h2><p class="lede">What I build, with a public proof link for each. Internal employer work stays private, so the public demos rebuild the approach on made-up data.</p></div></div>
+  <div class="build">
+    <article class="bc rv" style="--c:var(--lime)"><span class="tg">RAG &amp; grounding</span><h3>Checking RAG answers against their sources</h3><p>SENTINEL AI splits each answer into claims and checks every claim against the retrieved passages with local NLI, embedding and relevance models.</p><ul><li>Retrieval scored apart from the answer, so a bad search is not blamed on the model</li><li>Shows the source sentence that supports or contradicts each claim</li><li>Medical, legal and financial answers held for human review</li></ul><div class="pr"><a href="sentinel-ai/">Case study →</a><a href="https://github.com/MohammadAdnan652/sentinel-ai">Code ↗</a><span>Python · ONNX Runtime · FastAPI</span></div></article>
+    <article class="bc rv" style="--c:var(--cyan);--d:.06s"><span class="tg">LLM backends &amp; APIs</span><h3>FastAPI services around LLMs</h3><p>An AI-assisted QC pipeline (Python, FastAPI, PostgreSQL, Claude API) supports quality review across 2,500+ annotators at Ethara.AI. The public demo rebuilds it with structured LLM-judge output and severity-based routing.</p><ul><li>REST endpoints, SQLAlchemy models, Docker and pytest</li><li>SENTINEL AI adds a token-based JSON API, four user roles, rate limits and an audit log</li></ul><div class="pr"><a href="https://github.com/MohammadAdnan652/llm-qc-pipeline">QC pipeline demo ↗</a><span>FastAPI · PostgreSQL · Claude API</span></div></article>
+    <article class="bc rv" style="--c:var(--peri);--d:.12s"><span class="tg">AI agents</span><h3>Agent benchmarks and trajectory review</h3><p>I write containerised agent tasks in Harbor with reward checks (Go, Python, Docker, Reward Kit), run agent trajectories, and review judge feedback with AI researchers.</p><ul><li>Public kit: sandboxed task, verifier, agent loop and an LLM judge</li><li>Reward combines a hard verifier with a rubric score</li></ul><div class="pr"><a href="https://github.com/MohammadAdnan652/agent-benchmark-kit">Agent benchmark kit ↗</a><span>Python · Docker · Claude</span></div></article>
+    <article class="bc rv" style="--c:var(--coral);--d:.18s"><span class="tg">Automation &amp; data</span><h3>Python tooling and live dashboards</h3><p>Internal Python tools for data processing, validation and reporting, plus live KPI dashboards (HTML, Power BI) tracking task volume, hours, AHT, approval rates and quality for management.</p><ul><li>GitHub Actions CI and 476 automated tests in SENTINEL AI</li><li>LLM apps too: The Virtual Patient runs local models with Ollama and Streamlit</li></ul><div class="pr"><a href="https://github.com/MohammadAdnan652/The-Virtual-Patient-">Virtual Patient ↗</a><span>Python · Power BI · GitHub Actions</span></div></article>
+  </div>
 </div></section>
 
 <section class="band" id="work"><div class="wrap">
@@ -527,13 +623,13 @@ dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('dn')?.click();if(e
 
 /* ---------- tilt + glow ---------- */
 if(hover&&!still){
- document.addEventListener('pointermove',e=>{const c=e.target.closest('.case,.pub');document.querySelectorAll('.case,.pub').forEach(o=>{if(o!==c)o.style.transform=''});
+ let pq=null,pf=0;document.addEventListener('pointermove',ev=>{pq=ev;if(pf)return;pf=requestAnimationFrame(()=>{pf=0;const e=pq;const c=e.target.closest('.case,.pub');document.querySelectorAll('.case,.pub').forEach(o=>{if(o!==c)o.style.transform=''});
   if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg) translateY(-4px)`}
   const s=e.target.closest('.svc');if(s){const r=s.getBoundingClientRect();s.style.setProperty('--x',(e.clientX-r.left)+'px');s.style.setProperty('--y',(e.clientY-r.top)+'px')}
   const h=e.target.closest('.hero');if(h){const r=h.getBoundingClientRect();$('spot').style.setProperty('--mx',(e.clientX-r.left)+'px');$('spot').style.setProperty('--my',(e.clientY-r.top)+'px')}
   const m=e.target.closest('.mag');document.querySelectorAll('.mag').forEach(o=>{if(o!==m)o.style.transform=''});
   if(m){const r=m.getBoundingClientRect();m.style.transform=`translate(${((e.clientX-r.left)/r.width-.5)*8}px,${((e.clientY-r.top)/r.height-.5)*8}px)`}
- },{passive:true});
+ })},{passive:true});
 }
 
 /* ---------- bento ---------- */
@@ -604,6 +700,20 @@ $('replay').onclick=play;
 /* ---------- counters ---------- */
 const count=b=>{const n=+b.dataset.n,f=b.dataset.f?1:0,suf=b.dataset.s||'',t0=performance.now();
  const step=t=>{const k=Math.min(1,(t-t0)/1400),e=1-(1-k)**4,v=n*e;b.textContent=(f?v.toFixed(1):Math.round(v).toLocaleString('en-US'))+suf;if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+
+/* ---------- stack ---------- */
+const IC={code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>',db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>',box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',brain:'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
+const STK=[
+ ['Generative AI & LLMs','spark','var(--lime)',['LLM evaluation','RAG evaluation','AI-agent evaluation','LLM-as-a-Judge','Hallucination detection','Prompt engineering','Agentic workflows','Benchmark design','Claude API','Ollama']],
+ ['AI training data','box','var(--cyan)',['SFT','RLHF','RLVR','Preference data','Annotation & labeling','Rubric-based QA/QC','Human-feedback analysis','Dataset quality']],
+ ['Languages','code','var(--peri)',['Python','Go','SQL','HTML / CSS']],
+ ['Backend, APIs & DevOps','db','var(--lime)',['FastAPI','REST APIs','PostgreSQL','SQLite','SQLAlchemy','pytest','Docker','GitHub Actions','Linux','Git','Harbor']],
+ ['Machine learning','brain','var(--cyan)',['Transformers','ONNX Runtime','TensorFlow','Keras','scikit-learn','OpenCV','NLP','Computer vision','SHAP','Pandas','NumPy']],
+ ['Analytics & cloud','chart','var(--coral)',['Power BI','Tableau','KPI dashboards','Streamlit','Oracle Cloud (OCI)']]];
+$('stk').innerHTML=STK.map(([t,ic,c,xs],i)=>`<div class="grp rv" style="--c:${c};--d:${(i%3)*.06}s"><header><span class="gi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[ic]}</svg></span><h3>${t.replace('&','&amp;')}</h3><span class="ct">${String(xs.length).padStart(2,'0')}</span></header><div class="pills">${xs.map(x=>`<span>${x.replace('&','&amp;')}</span>`).join('')}</div></div>`).join('');
+const nv=document.querySelector('nav'),mb=$('mb');
+mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+nv.addEventListener('click',e=>{if(e.target.closest('a.l')){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 
 /* ---------- reveal + scroll ---------- */
 const rvs=[...document.querySelectorAll('.rv')];
