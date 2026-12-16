@@ -251,6 +251,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .facts div{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .facts small{display:block;font:600 11.5px 'JetBrains Mono',monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .facts b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+.stk{position:absolute;z-index:2;font:700 13px Manrope,sans-serif;padding:8px 14px;border-radius:999px;background:#0d0d16e6;border:1px solid var(--line);box-shadow:0 12px 30px -12px #000;white-space:nowrap}
+.stk.s1{top:22px;left:-18px;color:var(--lime)}.stk.s2{top:46%;right:-26px;color:var(--cyan)}.stk.s3{bottom:30px;left:-10px;color:var(--peri)}
+@media(hover:hover) and (min-width:901px){.stk{animation:bob 6s ease-in-out infinite}.stk.s2{animation-delay:-2s}.stk.s3{animation-delay:-4s}}
+@media(max-width:640px){.stk.s1{left:6px}.stk.s2{right:6px}.stk.s3{left:6px}}
+.now{justify-content:flex-start;margin:0 0 16px;align-items:center;flex-wrap:nowrap;text-align:left}
+@media(max-width:640px){.ph::after{inset:12px -8px -12px 8px}}
+.now i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 25%,transparent);flex:none}
+.ask{margin-top:22px;display:grid;gap:8px}
+.asklbl{font:600 12px 'JetBrains Mono',monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.ask details{background:var(--s1);border:1px solid var(--line);border-radius:16px;transition:border-color .25s}
+.ask details[open]{border-color:color-mix(in srgb,var(--lime) 55%,var(--line))}
+.ask summary{cursor:pointer;list-style:none;padding:14px 46px 14px 18px;font-weight:700;position:relative}
+.ask summary::-webkit-details-marker{display:none}
+.ask summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:700 20px Manrope,sans-serif;color:var(--lime);transition:transform .25s}
+.ask details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.ask details p{margin:0;padding:0 18px 16px;color:var(--mute)}
 /* stack */
 .stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .grp{background:linear-gradient(160deg,color-mix(in srgb,var(--c,var(--lime)) 10%,var(--s1)),var(--s1) 60%);border:1px solid var(--line);border-radius:24px;padding:22px}
@@ -336,23 +352,24 @@ a.l.mob{display:none}
 </div></section>
 
 <section class="band" id="about"><div class="wrap">
-  <div class="sh"><div class="rv"><span class="kicker">About</span><h2>Engineer who checks the AI before anyone trusts it</h2></div></div>
+  <div class="sh"><div class="rv"><span class="kicker">About</span><h2>I get paid to find out where AI goes wrong</h2></div></div>
   <div class="about">
     <div class="rv">
-      <div class="ph"><div class="fr"><img src="assets/adnan-640.webp" width="640" height="800" alt="Portrait of Mohammad Adnan" loading="lazy" decoding="async"></div></div>
+      <div class="ph"><div class="fr"><img src="assets/adnan-640.webp" width="640" height="800" alt="Portrait of Mohammad Adnan" loading="lazy" decoding="async"></div>
+        <span class="stk s1">AI Team Lead @ Ethara.AI</span><span class="stk s2">35+ AI experts</span><span class="stk s3">3 papers · Springer, IEEE</span></div>
       <div class="loc"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Gurgaon, India · IST (UTC+5:30) · remote / relocation</div>
     </div>
     <div class="rv" style="--d:.08s">
-      <p class="loc" style="justify-content:flex-start;margin:0 0 14px">now: leading an eval team at Ethara.AI · building SENTINEL AI in the open</p>
-      <p class="big">I'm an AI Engineer and AI Team Lead at Ethara.AI. I work where LLMs meet real-world quality: evaluating models and AI agents, building the Python and FastAPI tooling around them, and leading the people who review their output.</p>
-      <p class="m">Day to day that means rubric-based evaluation of SFT, RLHF and multimodal data, agent benchmark tasks in Harbor and Docker, and an AI-assisted QC pipeline (Python, FastAPI, PostgreSQL, Claude API) that supports quality review across 2,500+ annotators.</p>
-      <p class="m">Outside work I built SENTINEL AI, an open-source platform that checks LLM, RAG and agent answers claim by claim against their sources. I care about the unglamorous parts that make AI trustworthy: measurable rubrics, tests that run in CI, honest limits and reports someone else can act on.</p>
-      <ul class="hl">
-        <li>Lead and mentor 35+ contributors on LLM post-training (SFT, RLHF) and evaluation</li>
-        <li>Built an AI-assisted QC pipeline used for quality review across 2,500+ annotators</li>
-        <li>Created SENTINEL AI: offline LLM, RAG and agent evaluation with 476 automated tests</li>
-        <li>Published in Springer and IEEE · Oracle Cloud Infrastructure 2025 Certified Data Science Professional</li>
-      </ul>
+      <p class="loc now"><i></i>now: leading a team of AI experts at Ethara.AI · building SENTINEL AI in the open</p>
+      <p class="big">Most people ask an AI a question and trust the answer. My work starts exactly where that trust ends.</p>
+      <p class="m">At Ethara.AI I lead 35+ AI experts who review model and agent output for SFT, RLHF and benchmark work. I write the rubrics, build agent tasks in Harbor and Docker, and built the AI-assisted QC pipeline (Python, FastAPI, PostgreSQL, Claude API) behind quality review for 2,500+ annotators.</p>
+      <p class="m">I also built SENTINEL AI, which reads an answer claim by claim and points at the exact source sentence that agrees or disagrees. Before all this: churn models at Haytham Tech, dashboards at JCAPCPL (Tata Steel), and a paper asking whether LLMs can pass India's Chartered Accountancy exam.</p>
+      <div class="ask"><span class="asklbl">Ask me about</span>
+        <details><summary>Why a perfect score can still be dangerous</summary><p>A bad source can agree with a harmful answer. In SENTINEL AI a chest-pain answer like that scores 1.00, so medical, legal and money answers are held for a person whatever the score.</p></details>
+        <details><summary>Can an LLM pass the CA exam?</summary><p>We benchmarked six LLMs on ICAI exam questions. Claude 3.5 Sonnet and GPT-4o led, and every model struggled with the numbers. The paper is in SN Computer Science (Springer).</p></details>
+        <details><summary>Who judges the AI judge?</summary><p>In agent benchmarks the trajectory runs on Claude Opus 5 and Claude Opus 5.5 grades it against a rubric. Then the reward goes to human QC, because judges make mistakes too.</p></details>
+        <details><summary>How do you keep 35+ reviewers consistent?</summary><p>Severity ratings, SOP checks and feedback-and-rework cycles, tracked on live dashboards for volume, AHT, approval rate and quality.</p></details>
+      </div>
       <div class="facts">
         <div><small>Role</small><b>AI Engineer · LLM Evaluation</b></div>
         <div><small>Work mode</small><b>Remote or relocation</b></div>
