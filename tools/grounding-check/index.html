@@ -3,113 +3,223 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grounding Check: is your chatbot's answer backed by your docs?</title>
-<meta name="description" content="Free in-browser tool: paste your source text and your chatbot's answer, and see which sentences and numbers the source doesn't support. Nothing leaves your browser.">
+<title>Grounding Check · Is your chatbot's answer backed by your docs?</title>
+<meta name="description" content="Free in-browser tool for RAG chatbots: paste your source text and your bot's answer to see which sentences, numbers and claims the source does not support. Nothing leaves your browser.">
+<meta property="og:title" content="Grounding Check: is your chatbot's answer backed by your docs?">
+<meta property="og:description" content="Paste a source and a chatbot answer. See invented numbers, out-of-context facts and contradictions, sentence by sentence. Free, private, runs in your browser.">
+<meta property="og:image" content="https://mohammadadnan652.github.io/og-image.png">
 <style>
-  :root{--bg:#0b1020;--panel:#121a33;--line:#24305a;--text:#e6ebff;--muted:#9aa6cf;--blue:#4d8dff;--teal:#2dd4bf;--amber:#fbbf24;--red:#f87171}
+  :root{--bg:#0b1020;--panel:#121a33;--panel2:#0f1730;--line:#24305a;--text:#e6ebff;--muted:#9aa6cf;--blue:#4d8dff;--teal:#2dd4bf;--amber:#fbbf24;--red:#f87171}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-  main{max-width:1080px;margin:0 auto;padding:40px 20px 60px}
-  .tag{display:inline-block;border:2px solid var(--teal);color:var(--teal);border-radius:999px;padding:4px 14px;font-weight:600;font-size:13px;letter-spacing:.06em}
-  h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:16px 0 8px}
-  h1 span{color:var(--blue)}
-  p.lead{color:var(--muted);max-width:720px;margin:0 0 28px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  @media(max-width:760px){.grid{grid-template-columns:1fr}}
-  label{display:block;font-weight:600;margin-bottom:6px}
-  label small{font-weight:400;color:var(--muted)}
-  textarea{width:100%;min-height:220px;resize:vertical;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.5 inherit}
-  textarea:focus{outline:2px solid var(--blue);border-color:transparent}
-  .row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
-  button{border:0;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;cursor:pointer}
-  .primary{background:var(--blue);color:#fff}
-  .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
-  .score{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
-  .big{font-size:40px;font-weight:700}
-  .pill{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
-  .ok{background:rgba(45,212,191,.15);color:var(--teal)}
-  .weak{background:rgba(251,191,36,.15);color:var(--amber)}
-  .bad{background:rgba(248,113,113,.15);color:var(--red)}
-  .sent{padding:10px 12px;border-radius:10px;margin:8px 0;border-left:4px solid}
-  .sent.ok{border-color:var(--teal)} .sent.weak{border-color:var(--amber)} .sent.bad{border-color:var(--red)}
-  .sent .why{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-  mark{background:rgba(248,113,113,.3);color:inherit;border-radius:3px;padding:0 2px}
-  .note{color:var(--muted);font-size:14px}
-  footer{margin-top:36px;color:var(--muted);font-size:14px}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
   a{color:var(--teal)}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .tag{display:inline-block;border:2px solid var(--teal);color:var(--teal);border-radius:999px;padding:4px 14px;font-weight:600;font-size:13px;letter-spacing:.06em}
+  .back{font-size:14px;color:var(--muted);text-decoration:none}
+  .back:hover{color:var(--text)}
+  h1{font-size:clamp(28px,4.6vw,46px);line-height:1.12;margin:18px 0 10px;letter-spacing:-.01em}
+  h1 span{color:var(--blue)}
+  .lead{color:var(--muted);max-width:760px;margin:0 0 8px;font-size:17px}
+  .private{display:inline-flex;align-items:center;gap:8px;color:var(--teal);font-size:14px;margin:4px 0 26px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:28px 16px 56px}label{flex-direction:column;gap:2px}.sent .head{flex-direction:column;gap:6px}.hint{display:none}.sent{padding:12px}.card{padding:16px}textarea{min-height:180px}}
+  label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;margin-bottom:6px}
+  label small{font-weight:400;color:var(--muted);font-size:13px}
+  textarea{width:100%;min-height:230px;resize:vertical;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+  textarea::placeholder{color:#6b77a3}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 6px}
+  button,select{font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border-radius:10px;padding:11px 18px;cursor:pointer}
+  button:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  .primary{background:var(--blue);color:#fff;border:0}
+  .primary:hover{filter:brightness(1.1)}
+  .ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+  select.ghost{appearance:none;padding-right:34px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239aa6cf' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center}
+  select option{background:var(--panel);color:var(--text)}
+  .hint{color:var(--muted);font-size:13px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:18px}
+  .summary{display:flex;gap:14px 22px;flex-wrap:wrap;align-items:center}
+  .big{font-size:44px;font-weight:700;line-height:1}
+  .big small{font-size:16px;font-weight:500;color:var(--muted);margin-left:6px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{border-radius:999px;padding:3px 11px;font-size:13px;font-weight:600;white-space:nowrap}
+  .p-ok{background:rgba(45,212,191,.14);color:var(--teal)}
+  .p-weak{background:rgba(251,191,36,.14);color:var(--amber)}
+  .p-bad{background:rgba(248,113,113,.15);color:var(--red)}
+  .p-na{background:rgba(154,166,207,.14);color:var(--muted)}
+  .verdict{margin:12px 0 0;color:var(--muted)}
+  .sent{padding:12px 14px;border-radius:10px;margin:10px 0;border-left:4px solid;background:var(--panel2)}
+  .sent.ok{border-color:var(--teal)} .sent.weak{border-color:var(--amber)} .sent.bad{border-color:var(--red)} .sent.na{border-color:var(--line)}
+  .sent .head{display:flex;gap:10px;align-items:flex-start}
+  .sent .txt{flex:1}
+  .sent ul{margin:8px 0 0;padding-left:18px;color:#cdd6f6;font-size:14px}
+  .sent li{margin:3px 0}
+  .src{margin-top:8px;font-size:13px;color:var(--muted)}
+  .src q{color:#c3cbea;font-style:italic}
+  mark{background:rgba(248,113,113,.28);color:inherit;border-radius:3px;padding:0 2px}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+  @media(max-width:760px){.how{grid-template-columns:1fr}}
+  .how div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .how h3{margin:0 0 6px;font-size:16px}
+  .how p{margin:0;color:var(--muted);font-size:14px}
+  .limits{margin-top:14px;color:var(--muted);font-size:14px}
+  .cta{margin-top:30px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(77,141,255,.16),rgba(45,212,191,.10));border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .cta p{margin:0;max-width:640px}
+  .cta a.btn{background:var(--teal);color:#06231f;text-decoration:none;font-weight:700;border-radius:10px;padding:11px 18px;white-space:nowrap}
+  footer{margin-top:26px;color:var(--muted);font-size:13px}
+  .empty{color:var(--muted)}
 </style>
 </head>
 <body>
 <main>
-  <span class="tag">FREE TOOL</span>
+  <div class="top"><span class="tag">FREE TOOL</span><a class="back" href="/">← Mohammad Adnan · Portfolio</a></div>
   <h1>Is your chatbot's answer <span>backed by your docs?</span></h1>
-  <p class="lead">Paste the source text your bot retrieved and the answer it gave. Grounding Check flags sentences with little support in the source, and numbers, dates or prices that don't appear in it. It runs entirely in your browser, and nothing is sent anywhere.</p>
+  <p class="lead">Paste the text your RAG bot retrieved and the answer it gave. Grounding Check reads the answer sentence by sentence and shows which claims the source supports, which it doesn't, and the source passage each one matches.</p>
+  <div class="private">🔒 Runs entirely in your browser. Nothing you paste is sent anywhere.</div>
 
   <div class="grid">
     <div>
-      <label for="src">Source text <small>(the retrieved chunks or doc section)</small></label>
-      <textarea id="src" placeholder="Paste the document text the answer should come from..."></textarea>
+      <label for="src">Source text <small>the chunks or document section the bot used</small></label>
+      <textarea id="src" spellcheck="false" placeholder="Paste the document text the answer should come from..."></textarea>
     </div>
     <div>
-      <label for="ans">Chatbot answer</label>
-      <textarea id="ans" placeholder="Paste the answer your bot gave..."></textarea>
+      <label for="ans">Chatbot answer <small>what the bot told the user</small></label>
+      <textarea id="ans" spellcheck="false" placeholder="Paste the answer your bot gave..."></textarea>
     </div>
   </div>
 
   <div class="row">
-    <button class="primary" id="run">Check grounding</button>
-    <button class="ghost" id="demo">Load an example</button>
-    <button class="ghost" id="clear">Clear</button>
+    <button class="primary" id="run" type="button">Check grounding</button>
+    <select class="ghost" id="demo" aria-label="Load an example">
+      <option value="">Load an example…</option>
+      <option value="refund">Refund policy bot</option>
+      <option value="pricing">SaaS pricing bot</option>
+      <option value="hr">HR leave policy bot</option>
+    </select>
+    <button class="ghost" id="clear" type="button">Clear</button>
+    <span class="hint">Tip: Ctrl + Enter runs the check.</span>
   </div>
-  <p class="note">This is a fast word-overlap and number check, not an AI judge. It catches the most common silent failure (invented specifics) and points you at sentences worth a human look.</p>
 
-  <div id="out"></div>
+  <div id="out" aria-live="polite"></div>
 
-  <footer>
-    Built by Mohammad Adnan, AI engineer working on LLM evaluation and RAG systems. I build RAG chatbots with tests like this built in.
-    <a href="https://mohammadadnan652.github.io/">Portfolio and contact</a>
-  </footer>
+  <section class="how" aria-label="What it checks">
+    <div><h3>Invented specifics</h3><p>Numbers, prices, dates, sizes and durations in the answer that appear nowhere in the source.</p></div>
+    <div><h3>Facts from the wrong place</h3><p>A number that is in the source, but belongs to a different passage, like an annual-plan limit quoted for monthly plans.</p></div>
+    <div><h3>Flipped meaning and overreach</h3><p>"Not refundable" turned into "refundable", days the source never mentions, and "all" where the source sets a limit.</p></div>
+  </section>
+  <p class="limits"><strong>What it can't do:</strong> it compares wording and numbers. It doesn't use an AI model and doesn't understand meaning, so a heavily paraphrased answer can be flagged as partly supported, and a wrong answer that reuses the source's own words can pass. Treat red as "very likely a problem" and amber as "worth a human look".</p>
+
+  <div class="cta">
+    <p><strong>Need this for every answer your bot gives?</strong> I build RAG chatbots with a test set written from your documents, so you know the accuracy before your customers do.</p>
+    <a class="btn" href="/">See my work and contact →</a>
+  </div>
+  <footer>Built by Mohammad Adnan, AI engineer working on LLM evaluation and RAG systems.</footer>
 </main>
 <script>
-const STOP=new Set("a an the and or but if then so of to in on at by for with from as is are was were be been being it its this that these those you your we our they their he she his her i me my do does did not no yes can will would should could may might must have has had there here what which who whom when where why how all any each more most some such than too very just also into over about up out per via".split(" "));
-const norm=w=>w.toLowerCase().replace(/[^a-z0-9%.$]/g,"").replace(/(ies)$/,"y").replace(/(es|s)$/,"");
-const words=t=>(t.match(/[A-Za-z][A-Za-z'-]*|\d[\d,.]*%?/g)||[]).map(norm).filter(w=>w&&!STOP.has(w));
-const nums=t=>(t.match(/[$€£₹]?\d[\d,]*(\.\d+)?\s?%?/g)||[]).map(n=>n.replace(/[\s,$€£₹]/g,"")).filter(n=>n.length);
-const sentences=t=>t.replace(/\s+/g," ").trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).filter(s=>s.length>2);
-const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
-
+// Grounding Check engine (pure functions, shared by page and tests)
+const STOP=new Set(("a an the and or but if then so of to in on at by for with from as is are was were be been being it its this that these those you your yours we our us they their them he she his her i me my "+
+"do does did done can will would should could may might must shall have has had there here what which who whom whose when where why how all any each more most some such than too very just also into over about up out per via "+
+"get gets got go goes going back usually typically generally normally please need needs want make makes made let lets yes ok okay sure one's "+
+"within around about approximately roughly only even still already between you're you'll you've we're we'll it's that's there's").split(/\s+/));
+const NEG=/\b(no|not|never|cannot|can't|won't|don't|doesn't|isn't|aren't|wasn't|weren't|without|non|none|nothing|neither|nor|unable|excluded?|ineligible|prohibited)\b|n't\b/i;
+const WORDNUM={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,ninety:90,hundred:100,a_week:7,single:1,once:1,twice:2,half:0.5};
+const SYN={ask:"request",asking:"request",requested:"request",buy:"purchase",bought:"purchase",order:"purchase",ordered:"purchase",paid:"payment",pay:"payment",billed:"payment",bill:"payment",billing:"payment",paying:"payment",
+price:"cost",priced:"cost",charge:"cost",fee:"cost",open:"available",reachable:"available",return:"send",returned:"send",sent:"send",refunded:"refund",refundable:"refund",
+include:"include",includes:"include",included:"include",come:"include",comes:"include",user:"seat",users:"seat",license:"seat",licenses:"seat",max:"maximum",limit:"maximum",
+upload:"file",uploads:"file",files:"file",cancel:"cancel",cancellation:"cancel",cancelled:"cancel",canceled:"cancel",begin:"start",started:"start",starts:"start",
+help:"support",assist:"support",assistance:"support",customer:"customer",customers:"customer",client:"customer",clients:"customer",days:"day",vacation:"leave",vacations:"leave",pto:"leave",staff:"employee",employees:"employee",worker:"employee",workers:"employee",carry:"carryover",carried:"carryover",carryover:"carryover",consecutive:"consecutive",call:"contact",email:"contact",reach:"contact",phone:"contact",weeks:"week",months:"month",hours:"hour"};
+const stem=w=>{w=w.toLowerCase().replace(/^'+|'+$/g,"").replace(/'s$/,"");if(SYN[w])return SYN[w];if(w.length>5)w=w.replace(/(ing|edly|ed|ly|ies|es|s)$/,m=>m==="ies"?"y":"");else if(w.length>3)w=w.replace(/s$/,"");return SYN[w]||w;};
+let ORIG={};
+const PHRASES=[[/\bdoctor'?s? (note|letter|certificate)\b/gi,"medical certificate"],[/\bsick note\b/gi,"medical certificate"],[/\bin a row\b/gi,"consecutive"],[/\bmoney back\b/gi,"refund"],[/\bup to\b/gi,"maximum"],[/\bat most\b/gi,"maximum"],[/\bno more than\b/gi,"maximum"],[/\bat least\b/gi,"minimum"],[/\bper\b/gi," "],[/\beach\b/gi," "]];
+const prep=t=>PHRASES.reduce((a,[re,r])=>a.replace(re,r),t);
+function words(t){t=prep(t);return (t.match(/[A-Za-z][A-Za-z'-]*/g)||[]).map(x=>{const s=stem(x);if(!ORIG[s])ORIG[s]=x;return s;}).filter(w=>w.length>1&&!STOP.has(w));}
+const NAMED=/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|january|february|march|april|may|june|july|august|september|october|november|december|weekend|weekends|holiday|holidays)s?\b/gi;
+function numTokens(t){
+  const out=[];
+  t.replace(/[$€£₹]?\s?\d[\d,]*(?:\.\d+)?\s?%?/g,m=>{const v=m.replace(/[\s,$€£₹]/g,"").replace(/\.$/,"");if(v)out.push(v.replace(/^(\d+)\.0+$/,"$1"));return m;});
+  (t.toLowerCase().match(/\b[a-z]+\b/g)||[]).forEach(w=>{if(w in WORDNUM&&w!=="one"&&w!=="single"&&w!=="once"&&w!=="half")out.push(String(WORDNUM[w]));});
+  return out;
+}
+function splitSentences(t){
+  t=t.replace(/\r/g,"");
+  if(!t.trim())return[];
+  if(t.includes("\n"))return t.split(/\n+/).map(l=>l.replace(/^\s*([-*•]|\d+[.)])\s+/,"").trim()).filter(Boolean).flatMap(l=>splitSentences(l));
+  t=t.replace(/\s+/g," ").trim();
+  // protect common abbreviations and decimals
+  t=t.replace(/\b(e\.g|i\.e|etc|vs|approx|Mr|Ms|Dr|No|Inc|Ltd)\./gi,m=>m.replace(/\./g,"§"));
+  return t.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(₹$€£])/).map(s=>s.replace(/§/g,".").replace(/^[.\s]+/,"").trim()).filter(s=>/[\p{L}\p{N}]/u.test(s)&&s.length>2);
+}
+function withUnit(s,n){const body=n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/(\d)(?=(\d{3})+$)/g,"$1,?");const re=new RegExp("(?<![\\d.,])[$€£₹]?\\s?"+body+"(?!\\d|[.,]\\d)\\s?%?(\\s?(business\\s|working\\s|calendar\\s)?(days?|hours?|hrs?|weeks?|months?|years?|minutes?|mins?|seconds?|MB|GB|TB|KB|seats?|users?|licenses?|members?|percent|am|pm|AED|USD|INR|EUR|GBP|SAR))?\\b","i");const m=s.match(re);return m?m[0].trim():n;}
 function check(src,ans){
-  const srcWords=new Set(words(src)), srcNums=new Set(nums(src));
-  return sentences(ans).map(s=>{
-    const w=words(s), covered=w.filter(x=>srcWords.has(x));
-    const cov=w.length?covered.length/w.length:1;
-    const missingNums=nums(s).filter(n=>!srcNums.has(n));
-    const missingWords=[...new Set(w.filter(x=>!srcWords.has(x)))];
-    let level="ok",why="Well supported by the source.";
-    if(missingNums.length){level="bad";why="Contains "+missingNums.join(", ")+", which doesn't appear in the source.";}
-    else if(cov<0.5){level="bad";why="Most of this sentence has no support in the source.";}
-    else if(cov<0.75){level="weak";why="Partly supported. Check: "+missingWords.slice(0,6).join(", ")+".";}
-    return {s,level,why,cov,missingNums};
+  ORIG={};
+  const srcSents=splitSentences(src).map(s=>({s,w:new Set(words(s)),n:new Set(numTokens(s)),neg:NEG.test(s)}));
+  const allW=new Set(), allN=new Set(); srcSents.forEach(x=>{x.w.forEach(w=>allW.add(w));x.n.forEach(n=>allN.add(n));});
+  return splitSentences(ans).map(s=>{
+    const w=[...new Set(words(s))], n=[...new Set(numTokens(s))], neg=NEG.test(s);
+    let best=null,bestScore=-1;
+    srcSents.forEach(x=>{const hit=w.filter(t=>x.w.has(t)).length+2*n.filter(t=>x.n.has(t)).length;const sc=hit/(w.length+2*n.length||1);if(sc>bestScore){bestScore=sc;best=x;}});
+    const cov=w.length?w.filter(t=>allW.has(t)).length/w.length:1;
+    const missing=w.filter(t=>!allW.has(t));
+    const numsAbsent=n.filter(t=>!allN.has(t));
+    const clauses=s.split(/,\s*(?:and|but|while|so)\s+|;\s*|\s+and\s+(?=(?:you|we|they|it|the|your|our)\b)/i);
+    const bestFor=c=>{const cw=[...new Set(words(c))],cn=numTokens(c);let b=null,bs=-1;srcSents.forEach(x=>{const sc=(cw.filter(t=>x.w.has(t)).length+2*cn.filter(t=>x.n.has(t)).length)/(cw.length+2*cn.length||1);if(sc>bs){bs=sc;b=x;}});return b;};
+    const numsElsewhere=n.filter(t=>{if(!allN.has(t))return false;const c=clauses.find(c=>numTokens(c).includes(t))||s;const b=bestFor(c);return b&&b.n.size>0&&!b.n.has(t);});
+    const flags=[];
+    if(numsAbsent.length) flags.push({lvl:2,msg:`"${numsAbsent.map(x=>withUnit(s,x)).join('", "')}" does not appear anywhere in the source.`});
+    if(numsElsewhere.length) flags.push({lvl:2,msg:`"${numsElsewhere.map(x=>withUnit(s,x)).join('", "')}" appears in the source, but not in the passage this sentence matches best. It may come from a different context.`});
+    if(best&&bestScore>=0.4&&best.neg!==neg) flags.push({lvl:2,msg:best.neg?"The closest source passage is negative (no / not), but this sentence is not. Possible contradiction.":"This sentence is negative (no / not), but the closest source passage is not. Possible contradiction."});
+    clauses.forEach(c=>{const a=c.match(/\b(all|any|unlimited|every|always|anytime|any time|whenever|whatever|guaranteed|free)\b/i);if(!a||numTokens(c).length)return;const b=bestFor(c);if(b&&b.n.size>0&&!new RegExp("\\b"+a[1]+"\\b","i").test(b.s))flags.push({lvl:1,msg:`Says "${a[1]}", but the matching source passage sets a specific number or limit: "${b.s}"`});});
+    const srcNamed=new Set((src.match(NAMED)||[]).map(x=>stem(x)));
+    const namedMissing=[...new Set((s.match(NAMED)||[]).filter(x=>!srcNamed.has(stem(x))))];
+    if(namedMissing.length) flags.push({lvl:2,msg:`"${namedMissing.join('", "')}" ${namedMissing.length>1?"are":"is"} not mentioned anywhere in the source.`});
+    const shown=missing.map(m=>ORIG[m]||m).slice(0,6).join(", ");
+    if(!srcSents.length) flags.push({lvl:2,msg:"There is no source text to check against."});
+    else if(w.length>=2&&cov<0.34) flags.push({lvl:2,msg:"Almost nothing in this sentence appears in the source: "+shown+"."});
+    else if(w.length>=2&&cov<0.75) flags.push({lvl:1,msg:"Partly supported. Not found in the source: "+shown+". Check that the wording means the same thing."});
+    let lvl=flags.reduce((m,f)=>Math.max(m,f.lvl),0);
+    if(lvl===2){const strong=flags.filter(f=>f.lvl===2);flags.length=0;flags.push(...strong);}
+    if(!flags.length&&w.length<2&&!n.length) return {s,level:"na",flags:[{lvl:0,msg:/[^\x00-\x7F\u00C0-\u024F\u2000-\u206F₹€£]/.test(s.replace(/[^\p{L}]/gu,""))?"Only English text can be checked for now.":"Too short to check against the source."}],cov,best:null,numsFlag:[]};
+    return {s,level:["ok","weak","bad"][lvl],flags,cov,best:best&&bestScore>0?best.s:null,numsFlag:[...numsAbsent,...numsElsewhere]};
   });
 }
-function render(res){
-  const out=document.getElementById("out");
-  if(!res.length){out.innerHTML="";return;}
-  const n=res.length, ok=res.filter(r=>r.level==="ok").length, bad=res.filter(r=>r.level==="bad").length, weak=n-ok-bad;
-  const pct=Math.round(100*ok/n);
-  const rows=res.map(r=>{let t=esc(r.s); r.missingNums.forEach(m=>{const re=new RegExp(m.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"); t=t.replace(re,"<mark>$&</mark>");}); return `<div class="sent ${r.level}">${t}<span class="why">${esc(r.why)}</span></div>`;}).join("");
-  out.innerHTML=`<div class="card"><div class="score"><span class="big">${pct}%</span><span>of sentences well supported</span>
-   <span class="pill ok">${ok} supported</span><span class="pill weak">${weak} partly</span><span class="pill bad">${bad} unsupported</span></div></div>
-   <div class="card">${rows}</div>`;
-}
-document.getElementById("run").onclick=()=>render(check(document.getElementById("src").value,document.getElementById("ans").value));
-document.getElementById("clear").onclick=()=>{src.value="";ans.value="";render([]);};
-document.getElementById("demo").onclick=()=>{
-  src.value="Refund policy: Customers can request a full refund within 14 days of purchase. Refunds are sent to the original payment method and take 5 to 7 business days to arrive. Annual plans are refundable within 30 days. Gift cards are not refundable.";
-  ans.value="You can get a full refund within 30 days of purchase. Refunds go back to your original payment method. They usually arrive within 2 business days. Gift cards can be refunded as store credit.";
-  render(check(src.value,ans.value));
+
+
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const EX={
+ refund:["Refund policy\nCustomers can request a full refund within 14 days of purchase. Refunds are sent to the original payment method and take 5 to 7 business days to arrive. Annual plans are refundable within 30 days. Gift cards are not refundable.",
+  "You can get a full refund within 30 days of purchase. Refunds go back to your original payment method. They usually arrive within 2 business days. Gift cards can be refunded as store credit."],
+ pricing:["The Pro plan costs $49 per month, billed annually, or $59 billed monthly. It includes 10 team seats and 100 GB of storage. Extra seats cost $8 each per month. Support is available Monday to Friday, 9 AM to 6 PM.",
+  "Pro is $59 a month if you pay monthly. It comes with 10 seats and 1 TB of storage. Extra seats are $8 per month. Our support team is also available on weekends."],
+ hr:["Annual leave: Full-time employees receive 24 days of paid annual leave per calendar year. Up to 5 unused days may be carried over to the next year and must be used by March 31.\nSick leave: A medical certificate is required for absences longer than 2 consecutive days.\nContractors are not eligible for paid leave.",
+  "Full-time staff get 24 days of annual leave, and you can carry over all unused days. If you're off sick for more than 2 days in a row, you need a doctor's note. Contractors are eligible for paid leave after 6 months."]
 };
+function markNums(text,list){let t=esc(text);list.forEach(n=>{const body=n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/(\d)(?=(\d{3})+$)/g,"$1,?");t=t.replace(new RegExp("(?<![\\d.,])[$€£₹]?"+body+"(?!\\d|[.,]\\d)%?","g"),"<mark>$&</mark>");});return t;}
+function render(src,ans){
+  const out=$("out");
+  if(!ans.trim()){out.innerHTML='<div class="card empty">Paste a chatbot answer to check.</div>';return;}
+  if(!src.trim()){out.innerHTML='<div class="card empty">Paste the source text too. Without it there is nothing to check the answer against.</div>';return;}
+  const res=check(src,ans), checked=res.filter(r=>r.level!=="na");
+  const c=k=>res.filter(r=>r.level===k).length, ok=c("ok"), weak=c("weak"), bad=c("bad"), na=c("na");
+  const pct=checked.length?Math.round(100*ok/checked.length):0;
+  const verdict=bad?`${bad} sentence${bad>1?"s":""} very likely state${bad>1?"":"s"} something your source doesn't. Fix ${bad>1?"these":"this"} first.`:weak?"Nothing clearly wrong, but some sentences use wording the source doesn't. Give them a quick human read.":"Every checked sentence is supported by the source.";
+  const rows=res.map((r,i)=>{
+    const icon={ok:"✓",weak:"!",bad:"✕",na:"–"}[r.level], lab={ok:"Supported",weak:"Check",bad:"Unsupported",na:"Not checked"}[r.level];
+    const flags=r.level==="ok"?"":`<ul>${r.flags.map(f=>`<li>${esc(f.msg)}</li>`).join("")}</ul>`;
+    const best=r.best&&r.level!=="na"?`<div class="src">Closest source passage: <q>${esc(r.best)}</q></div>`:"";
+    return `<div class="sent ${r.level}"><div class="head"><span class="pill p-${r.level}" aria-label="${lab}">${icon} ${lab}</span><div class="txt">${markNums(r.s,r.numsFlag)}${flags}${best}</div></div></div>`;
+  }).join("");
+  out.innerHTML=`<div class="card"><div class="summary"><div class="big">${pct}%<small>of sentences supported</small></div>
+    <div class="pills"><span class="pill p-ok">${ok} supported</span><span class="pill p-weak">${weak} to check</span><span class="pill p-bad">${bad} unsupported</span>${na?`<span class="pill p-na">${na} not checked</span>`:""}</div></div>
+    <p class="verdict">${verdict}</p></div><div class="card">${rows}</div>`;
+}
+const run=()=>render($("src").value,$("ans").value);
+$("run").onclick=run;
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter")run();});
+$("clear").onclick=()=>{$("src").value="";$("ans").value="";$("out").innerHTML="";$("demo").value="";$("src").focus();};
+$("demo").onchange=e=>{const v=EX[e.target.value];if(!v)return;$("src").value=v[0];$("ans").value=v[1];run();};
 </script>
 </body>
 </html>
