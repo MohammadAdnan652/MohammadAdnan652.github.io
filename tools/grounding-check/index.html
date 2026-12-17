@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grounding Check: is your chatbot's answer backed by your docs?</title>
+<meta name="description" content="Free in-browser tool: paste your source text and your chatbot's answer, and see which sentences and numbers the source doesn't support. Nothing leaves your browser.">
+<style>
+  :root{--bg:#0b1020;--panel:#121a33;--line:#24305a;--text:#e6ebff;--muted:#9aa6cf;--blue:#4d8dff;--teal:#2dd4bf;--amber:#fbbf24;--red:#f87171}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:1080px;margin:0 auto;padding:40px 20px 60px}
+  .tag{display:inline-block;border:2px solid var(--teal);color:var(--teal);border-radius:999px;padding:4px 14px;font-weight:600;font-size:13px;letter-spacing:.06em}
+  h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:16px 0 8px}
+  h1 span{color:var(--blue)}
+  p.lead{color:var(--muted);max-width:720px;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+  label{display:block;font-weight:600;margin-bottom:6px}
+  label small{font-weight:400;color:var(--muted)}
+  textarea{width:100%;min-height:220px;resize:vertical;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.5 inherit}
+  textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 8px}
+  button{border:0;border-radius:10px;padding:11px 18px;font-weight:600;font-size:15px;cursor:pointer}
+  .primary{background:var(--blue);color:#fff}
+  .ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+  .score{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}
+  .big{font-size:40px;font-weight:700}
+  .pill{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+  .ok{background:rgba(45,212,191,.15);color:var(--teal)}
+  .weak{background:rgba(251,191,36,.15);color:var(--amber)}
+  .bad{background:rgba(248,113,113,.15);color:var(--red)}
+  .sent{padding:10px 12px;border-radius:10px;margin:8px 0;border-left:4px solid}
+  .sent.ok{border-color:var(--teal)} .sent.weak{border-color:var(--amber)} .sent.bad{border-color:var(--red)}
+  .sent .why{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+  mark{background:rgba(248,113,113,.3);color:inherit;border-radius:3px;padding:0 2px}
+  .note{color:var(--muted);font-size:14px}
+  footer{margin-top:36px;color:var(--muted);font-size:14px}
+  a{color:var(--teal)}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">FREE TOOL</span>
+  <h1>Is your chatbot's answer <span>backed by your docs?</span></h1>
+  <p class="lead">Paste the source text your bot retrieved and the answer it gave. Grounding Check flags sentences with little support in the source, and numbers, dates or prices that don't appear in it. It runs entirely in your browser, and nothing is sent anywhere.</p>
+
+  <div class="grid">
+    <div>
+      <label for="src">Source text <small>(the retrieved chunks or doc section)</small></label>
+      <textarea id="src" placeholder="Paste the document text the answer should come from..."></textarea>
+    </div>
+    <div>
+      <label for="ans">Chatbot answer</label>
+      <textarea id="ans" placeholder="Paste the answer your bot gave..."></textarea>
+    </div>
+  </div>
+
+  <div class="row">
+    <button class="primary" id="run">Check grounding</button>
+    <button class="ghost" id="demo">Load an example</button>
+    <button class="ghost" id="clear">Clear</button>
+  </div>
+  <p class="note">This is a fast word-overlap and number check, not an AI judge. It catches the most common silent failure (invented specifics) and points you at sentences worth a human look.</p>
+
+  <div id="out"></div>
+
+  <footer>
+    Built by Mohammad Adnan, AI engineer working on LLM evaluation and RAG systems. I build RAG chatbots with tests like this built in.
+    <a href="https://mohammadadnan652.github.io/">Portfolio and contact</a>
+  </footer>
+</main>
+<script>
+const STOP=new Set("a an the and or but if then so of to in on at by for with from as is are was were be been being it its this that these those you your we our they their he she his her i me my do does did not no yes can will would should could may might must have has had there here what which who whom when where why how all any each more most some such than too very just also into over about up out per via".split(" "));
+const norm=w=>w.toLowerCase().replace(/[^a-z0-9%.$]/g,"").replace(/(ies)$/,"y").replace(/(es|s)$/,"");
+const words=t=>(t.match(/[A-Za-z][A-Za-z'-]*|\d[\d,.]*%?/g)||[]).map(norm).filter(w=>w&&!STOP.has(w));
+const nums=t=>(t.match(/[$€£₹]?\d[\d,]*(\.\d+)?\s?%?/g)||[]).map(n=>n.replace(/[\s,$€£₹]/g,"")).filter(n=>n.length);
+const sentences=t=>t.replace(/\s+/g," ").trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/).filter(s=>s.length>2);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function check(src,ans){
+  const srcWords=new Set(words(src)), srcNums=new Set(nums(src));
+  return sentences(ans).map(s=>{
+    const w=words(s), covered=w.filter(x=>srcWords.has(x));
+    const cov=w.length?covered.length/w.length:1;
+    const missingNums=nums(s).filter(n=>!srcNums.has(n));
+    const missingWords=[...new Set(w.filter(x=>!srcWords.has(x)))];
+    let level="ok",why="Well supported by the source.";
+    if(missingNums.length){level="bad";why="Contains "+missingNums.join(", ")+", which doesn't appear in the source.";}
+    else if(cov<0.5){level="bad";why="Most of this sentence has no support in the source.";}
+    else if(cov<0.75){level="weak";why="Partly supported. Check: "+missingWords.slice(0,6).join(", ")+".";}
+    return {s,level,why,cov,missingNums};
+  });
+}
+function render(res){
+  const out=document.getElementById("out");
+  if(!res.length){out.innerHTML="";return;}
+  const n=res.length, ok=res.filter(r=>r.level==="ok").length, bad=res.filter(r=>r.level==="bad").length, weak=n-ok-bad;
+  const pct=Math.round(100*ok/n);
+  const rows=res.map(r=>{let t=esc(r.s); r.missingNums.forEach(m=>{const re=new RegExp(m.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"g"); t=t.replace(re,"<mark>$&</mark>");}); return `<div class="sent ${r.level}">${t}<span class="why">${esc(r.why)}</span></div>`;}).join("");
+  out.innerHTML=`<div class="card"><div class="score"><span class="big">${pct}%</span><span>of sentences well supported</span>
+   <span class="pill ok">${ok} supported</span><span class="pill weak">${weak} partly</span><span class="pill bad">${bad} unsupported</span></div></div>
+   <div class="card">${rows}</div>`;
+}
+document.getElementById("run").onclick=()=>render(check(document.getElementById("src").value,document.getElementById("ans").value));
+document.getElementById("clear").onclick=()=>{src.value="";ans.value="";render([]);};
+document.getElementById("demo").onclick=()=>{
+  src.value="Refund policy: Customers can request a full refund within 14 days of purchase. Refunds are sent to the original payment method and take 5 to 7 business days to arrive. Annual plans are refundable within 30 days. Gift cards are not refundable.";
+  ans.value="You can get a full refund within 30 days of purchase. Refunds go back to your original payment method. They usually arrive within 2 business days. Gift cards can be refunded as store credit.";
+  render(check(src.value,ans.value));
+};
+</script>
+</body>
+</html>
