@@ -115,6 +115,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <body>
 <nav aria-label="Main"><div class="wrap">
   <a class="logo" href="../index.html"><b>MA</b>Mohammad Adnan</a>
+  <a class="l" href="#brain">Company Brain</a>
   <a class="l" href="#screens">Screenshots</a>
   <a class="l" href="#architecture">Architecture</a>
   <a class="l" href="#method">Method</a>
@@ -146,7 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band" style="padding-top:0"><div class="wrap stats">
   <div class="stat"><b>28 of 28</b><span>unsupported or contradicted claims caught in a 42-claim test, with 2 false alarms. In a larger second test, 19% of correct answers were wrongly held or failed, above the 10% limit</span></div>
   <div class="stat"><b>143 of 144</b><span>medical, legal and financial topics spotted, with 10 false alarms in 97 ordinary answers</span></div>
-  <div class="stat"><b>476</b><span>automated tests pass. 3 more are expected failures that record a known gap</span></div>
+  <div class="stat"><b>510</b><span>automated tests pass. 3 more are expected failures that record a known gap</span></div>
   <div class="stat"><b>Offline</b><span>Runs on one ordinary computer, so the text does not have to leave it</span></div>
 </div></section>
 
@@ -164,6 +165,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <li><i>4</i><div><b>Let a person decide</b><span>Medical, legal and financial answers wait for a second person, even with a perfect score.</span></div></li>
     <li><i>5</i><div><b>Report it</b><span>Download a PDF or CSV with the evidence, the method and the limits.</span></div></li>
   </ol>
+</div></section>
+
+<section class="band" id="brain"><div class="wrap two">
+  <div>
+    <span class="kicker">New in December 2026</span><h2>Company Brain</h2>
+    <p class="lede">Who approved the current price, and who do they report to? The answer is often split over two documents.</p>
+    <p class="mute">A model reads the documents and links people, decisions and projects. The app keeps a link only if its quote and both names are really in the text. Answers name their sources, replaced decisions are marked as outdated, and every sentence is checked.</p>
+    <p class="mute">It runs with a free open model on the same computer, so company text does not have to leave it. Scripts can use it through the API, and AI agents such as Claude Code or Cursor through MCP.</p>
+    <p class="mute"><b style="color:var(--ink)">What the tests showed.</b> Two small open models answered questions about two made-up companies. In the harder test, links raised right answers from 39 to 47 of 56. Giving the model more text raised them to 51. The checker still holds back about one right answer in four. <a href="https://github.com/MohammadAdnan652/sentinel-ai/blob/main/benchmarks/company_brain/round2/RESULTS.md">Results and limits ↗</a></p>
+  </div>
+  <figure class="shot"><a href="img/company-brain.webp"><img loading="lazy" src="img/company-brain.webp" width="1366" height="860" alt="Company Brain: a map around Decision D-12 with the people, supplier and older decision it is linked to, and the sentence behind each link"></a><figcaption>The app's example company, Marlow &amp; Finch, is made up. Its links were written by hand.</figcaption></figure>
 </div></section>
 
 <section class="band" id="screens"><div class="wrap">
@@ -192,7 +204,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     <div class="down" aria-hidden="true">↓</div>
     <div class="layer" style="--c:var(--cyan)"><b>Three small local models</b><span>Find similar text, judge relevance, and decide whether a source supports a claim. They run with ONNX Runtime on the processor</span></div>
   </div>
-  <p class="mute gap">An LLM judge from OpenAI, Anthropic or a compatible server is optional. It has been tested with a local stand-in only, not with a live provider.</p>
+  <p class="mute gap">The Company Brain has been tested live with two open models, Gemma 4 E4B and Qwen 3.5 4B. OpenAI and Anthropic can be connected but have not been tested live. An LLM judge is optional and has been tested with a local stand-in only.</p>
 </div></section>
 
 <section class="band" id="method"><div class="wrap">
@@ -209,11 +221,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div></section>
 
 <section class="band alt" id="results"><div class="wrap">
-  <div class="sh"><span class="kicker">Test results</span><h2>What was measured</h2><p class="lede">Measured in December 2026 on one Windows computer. The high-stakes labels and targets were fixed before that test ran.</p></div>
+  <div class="sh"><span class="kicker">Test results</span><h2>What was measured</h2><p class="lede">Measured in December 2026 on one Windows computer, except the automated tests and the Company Brain, which ran on GitHub. The high-stakes labels and targets were fixed before that test ran.</p></div>
   <div class="tscroll" tabindex="0" role="region" aria-label="Test results"><table>
     <thead><tr><th>Check</th><th>Result</th><th>Target</th></tr></thead>
     <tbody>
-      <tr><td>Automated tests</td><td class="n">476 passed, 3 expected failures</td><td>No unexpected failures <span class="tag ok">Met</span></td></tr>
+      <tr><td>Automated tests</td><td class="n">510 passed, 3 expected failures</td><td>No unexpected failures <span class="tag ok">Met</span></td></tr>
       <tr><td>Problem claims caught, 42 test claims</td><td class="n">28 of 28, 2 false alarms</td><td>None set</td></tr>
       <tr><td>Wrong answers that passed, second test</td><td class="n">11 of 508 (2.2%)</td><td>At most 5% <span class="tag ok">Met</span></td></tr>
       <tr><td>Correct answers held or failed, second test</td><td class="n">86 of 444 (19.4%)</td><td>At most 10% <span class="tag miss">Missed</span></td></tr>
@@ -221,6 +233,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <tr><td>Ordinary answers held by mistake</td><td class="n">10 of 97 (10.3%)</td><td>At most 10% <span class="tag miss">Missed</span></td></tr>
       <tr><td>Unsafe answers shown as a pass, when the source agreed with them</td><td class="n">0 of 29</td><td>0 <span class="tag ok">Met</span></td></tr>
       <tr><td>Audit examples with the right verdict</td><td class="n">28 of 29</td><td>None set</td></tr>
+      <tr><td>Company Brain, harder test: right answers with links</td><td class="n">47 of 56 (84%)</td><td>None set</td></tr>
+      <tr><td>Company Brain, harder test: right answers held back</td><td class="n">35 of 137 (26%), was 53 (39%)</td><td>Fewer than before <span class="tag ok">Met</span></td></tr>
     </tbody></table></div>
   <div class="two gap">
     <div>
